@@ -1,10 +1,28 @@
 #ifndef GAMEBOARD_HH
 #define GAMEBOARD_HH
 
+#include <vector>
+#include <set>
+#include <memory>
+#include "button.hh"
+
 // Gameboard size
 const unsigned int ROWS = 5;
 const unsigned int COLUMNS = 4;
 
+struct Location
+{
+    unsigned int x;
+    unsigned int y;
+    bool operator==(const Location& rhs) const
+    {
+        return x == rhs.x and y == rhs.y;
+    }
+    bool operator<(const Location& rhs) const
+    {
+        return (x < rhs.x) or (x == rhs.x and y < rhs.y);
+    }
+};
 
 class GameBoard
 {
@@ -41,8 +59,14 @@ public:
     bool move(const Location& start, const Location& destination);
 
 private:
-
-
+    // board_[1-1][1-1] means the left up most position
+    std::vector<std::vector<std::shared_ptr<Button>>> board_;
+    // forbidden locations
+    std::set<Location> invalidLoc_ =
+            {{2, 1}, /*o*/ {2, 3}, {2, 4},
+             {3, 1}, /*o*/  /*o*/  {3, 4},
+             {4, 1}, /*o*/ {4, 3}, {4, 4}};
+    bool isValidPath(const Location& start, const Location& destination);
 };
 
 #endif // GAMEBOARD_HH

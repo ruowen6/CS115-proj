@@ -1,0 +1,21 @@
+#ifndef BUTTON_HH
+#define BUTTON_HH
+
+#include <string>
+
+enum class ButtonColor {GREEN, RED};
+
+class Button
+{
+public:
+    Button();
+    Button(ButtonColor color);
+    virtual ~Button();
+    ButtonColor getColor();
+    std::string getSymbol();
+
+private:
+    ButtonColor color_;
+};
+
+#endif // BUTTON_HH
