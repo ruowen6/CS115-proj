@@ -14,13 +14,12 @@ struct Location
 {
     unsigned int x;
     unsigned int y;
-    bool operator==(const Location& rhs) const
-    {
-        return x == rhs.x and y == rhs.y;
+    bool operator==(const Location& rhs) const{
+        return (x == rhs.x) && (y == rhs.y);
     }
-    bool operator<(const Location& rhs) const
-    {
-        return (x < rhs.x) or (x == rhs.x and y < rhs.y);
+    // here the comparison is not as same as what was given in Plussa
+    bool operator<(const Location& rhs) const{
+        return (y < rhs.y) || (y == rhs.y && x < rhs.x);
     }
 };
 
@@ -59,13 +58,13 @@ public:
     bool move(const Location& start, const Location& destination);
 
 private:
-    // board_[1-1][1-1] means the left up most position
+    // board_[0][0] means the left up most position
     std::vector<std::vector<std::shared_ptr<Button>>> board_;
     // forbidden locations
     std::set<Location> invalidLoc_ =
-            {{2, 1}, /*o*/ {2, 3}, {2, 4},
-             {3, 1}, /*o*/  /*o*/  {3, 4},
-             {4, 1}, /*o*/ {4, 3}, {4, 4}};
+            {{0, 1}, /*o*/ {2, 1}, {3, 1},
+             {0, 2}, /*o*/  /*o*/  {3, 2},
+             {0, 3}, /*o*/ {2, 3}, {3, 3}};
     bool isValidPath(const Location& start, const Location& destination);
 };
 
