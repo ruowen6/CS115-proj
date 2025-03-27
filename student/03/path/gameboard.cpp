@@ -64,7 +64,6 @@ void GameBoard::print() const
     }
 
     std::cout << "===============" << std::endl;
-
 }
 
 bool GameBoard::isGameOver() const
@@ -122,6 +121,47 @@ bool GameBoard::move(const Location &start, const Location &destination)
     board_[start.y][start.x] = nullptr;
     board_[destination.y][destination.x] = currentButton;
     return true;
+}
+
+std::string GameBoard::getBoardPrint()
+{
+    std::string toBePrinted = "";
+    toBePrinted += "===============\n";
+    toBePrinted += "|   | 1 2 3 4 |\n";
+    toBePrinted += "---------------\n";
+
+    for(unsigned int i = 0; i < ROWS; i++){
+        toBePrinted += "| " + std::to_string(i + 1) + " | ";
+        for(unsigned int j = 0; j < COLUMNS; j++){
+            std::string sign;
+            Location currentLoc = {j, i};
+            // if the current location is invalid
+            if(invalidLoc_.find(currentLoc) != invalidLoc_.end()){
+                sign = " ";
+            }
+            else if(board_[i][j] == nullptr){sign = "o";}
+            else {sign = board_[i][j]->getSymbol();}
+            toBePrinted += sign + " ";
+        }
+        toBePrinted += "|\n";
+    }
+
+    toBePrinted += "===============\n";
+    return toBePrinted;
+}
+
+std::string GameBoard::getPiece(const Location& node)
+{
+    if(invalidLoc_.find(node) != invalidLoc_.end()){
+        return "x";
+    }
+    if(node.x >= COLUMNS || node.y >= ROWS){
+        return "x";
+    }
+    if(!board_[node.y][node.x]){
+        return "o";
+    }
+    return board_[node.y][node.x]->getSymbol();
 }
 
 

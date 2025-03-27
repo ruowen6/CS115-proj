@@ -71,6 +71,10 @@ public:
     // the given locations.
     bool move(const Location& start, const Location& destination);
 
+    std::string getBoardPrint();
+
+    std::string getPiece(const Location& node);
+
 private:
     // board_[0][0] means the left up most position
     std::vector<std::vector<std::shared_ptr<Button>>> board_;
