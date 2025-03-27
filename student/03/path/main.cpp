@@ -44,6 +44,8 @@ void playGame(GameBoard& gb)
             p2.x = stoi(command) - 1;
             cin >> command;
             p2.y = stoi(command) - 1;
+            /*//CHANGED for test only
+            gb.check24(); */
         }
         catch (invalid_argument const& ex)
         {
@@ -55,10 +57,16 @@ void playGame(GameBoard& gb)
         if(not gb.isValidLocations(p1, p2))
         {
             cout << INVALID_POINT << endl;
+            /*//CHANGED for test only
+            gb.print();*/
             continue;
         }
 
         // Try to move
+        /*//CHANGED for test only
+        cout << "the input is" <<
+                "("<< p1.x << ", " << p1.y << ");" <<
+                "("<< p2.x << ", " << p2.y << ")" << endl; */
         if(gb.move(p1, p2))
         {
             ++total_moves;
@@ -67,6 +75,8 @@ void playGame(GameBoard& gb)
         else
         {
             cout << CANNOT_MOVE << endl;
+            /*//CHANGED for test only
+            gb.print(); */
         }
     }
     cout << GAME_OVER << endl;

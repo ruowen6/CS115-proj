@@ -17,6 +17,9 @@ struct Location
     bool operator==(const Location& rhs) const{
         return (x == rhs.x) && (y == rhs.y);
     }
+    bool operator!=(const Location& rhs) const{
+        return !((x == rhs.x) && (y == rhs.y));
+    }
     // here the comparison is not as same as what was given in Plussa
     bool operator<(const Location& rhs) const{
         return (y < rhs.y) || (y == rhs.y && x < rhs.x);
@@ -66,6 +69,7 @@ private:
              {0, 2}, /*o*/  /*o*/  {3, 2},
              {0, 3}, /*o*/ {2, 3}, {3, 3}};
     bool isValidPath(const Location& start, const Location& destination);
+
 };
 
 #endif // GAMEBOARD_HH

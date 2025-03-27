@@ -1,5 +1,9 @@
 #include "gameboard.hh"
 #include <iostream>
+#include <queue>
+
+const int DX[4] = {0, 0, -1, 1};
+const int DY[4] = {-1, 1, 0, 0};
 
 GameBoard::GameBoard()
 {
@@ -108,62 +112,55 @@ bool GameBoard::move(const Location &start, const Location &destination)
     return true;
 }
 
+
 // ---- Below is my private function for checking whether the path is valid
+// main idea: BFS
 bool GameBoard::isValidPath(const Location &start, const Location &destination)
 {
-    return isValidLocations(start, destination);
-    Location nearComp, farComp;
-    if(start < destination){
-        nearComp = start;
-        farComp = destination;
-    }
-    else{
-        nearComp = destination;
-        farComp = start;
-    }
-    Location firCorner = {1, 0};
-    Location secCorner = {1, 4};
+    if(!isValidLocations(start, destination)){return false;}
 
-    // check the same row: no other buttons between start and des
-    if(nearComp.y == farComp.y){
-        unsigned int currentRow = nearComp.y;
-        for(unsigned int i = nearComp.x + 1; i < farComp.x; i++){
-            if(board_[currentRow][i] != nullptr){
-                return false;
+    std::set<Location> visited;
+    std::queue<Location> handleQ;
+    handleQ.push(start);
+
+    while (!handleQ.empty()) {
+        Location currentNode = handleQ.front();
+        handleQ.pop();
+
+        if(currentNode == destination){return true;}
+
+        // visit the neighbor nodes
+        for(int i = 0; i < 4; i++){
+            int xOfNeighbor = currentNode.x + DX[i];
+            int yOfNeighbor = currentNode.y + DY[i];
+            // out of the border?
+            if(xOfNeighbor < 0 || xOfNeighbor >= (int)COLUMNS
+                    || yOfNeighbor < 0 || yOfNeighbor >= (int)ROWS){
+                continue;
             }
-        }
-        return true;
-    }
-    // check the same col
-    // (only when col num == 2, or else it is the 3-phase path situation)
-    else if(nearComp.x == 1 && farComp.x == 1){
-        for(unsigned int j = nearComp.y + 1; j < farComp.y; j++){
-            if(board_[j][1] != nullptr){
-                return false;
+            // invalid position?
+            Location currNeighbor = {(unsigned int)xOfNeighbor, (unsigned int)yOfNeighbor};
+            if(invalidLoc_.find(currNeighbor) != invalidLoc_.end()){
+                continue;
             }
+            // visited?
+            if(visited.find(currNeighbor) != visited.end()){
+                continue;
+            }
+            // not empty? (not nullptr)
+            if(currNeighbor != start && board_[yOfNeighbor][xOfNeighbor] != nullptr){
+                continue;
+            }
+            // now we can assure that this neighbor node "exists" and unvisited
+            visited.insert(currNeighbor);
+            handleQ.push(currNeighbor);
         }
-        return true;
     }
-    // check when it is needed to turn a corner
-    // ...
-    else{
-        // isValidPath(nearComp, {2, 1}); // maybe it's trivial since at this stage it won't happen..
-        // case 1: nearP at top row, farP at col 2
-        if(nearComp < firCorner && firCorner < farComp){
-            return isValidPath(nearComp, firCorner) &&
-                    isValidPath(firCorner, farComp);
-        }
-        // case 2: nearP at top row, farP at bottom row
-        else if(nearComp < firCorner && secCorner < farComp){
-            return isValidPath(nearComp, firCorner) &&
-                    isValidPath(firCorner, secCorner) &&
-                    isValidPath(secCorner, farComp);
-        }
-        // case 3: nearP at col 2, farP at bottom row
-        else if(firCorner < nearComp && secCorner < farComp){
-            return isValidPath(nearComp, secCorner) &&
-                    isValidPath(secCorner, farComp);
-        }
+    // BFS end
+    // if the reachable locations list has our target des pt
+    // then it's a valid path
+    if(visited.find(destination) != visited.end()){
+        return true;
     }
     return false;
 }
