@@ -1,3 +1,14 @@
+/*
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *
+ * */
 #include "gameboard.hh"
 #include <iostream>
 #include <queue>
@@ -82,6 +93,7 @@ bool GameBoard::isValidLocations(const Location& start, const Location& destinat
     std::vector<unsigned int> checkListX = {start.x, destination.x};
     std::vector<unsigned int> checkListY = {start.y, destination.y};
     for(auto& i : checkListX){
+        // unsigned int will never be negative
         if(i > 3 /* || i < 0*/ ){return false;}
     }
     for(auto& j : checkListY){
@@ -114,13 +126,27 @@ bool GameBoard::move(const Location &start, const Location &destination)
 
 
 // ---- Below is my private function for checking whether the path is valid
+
 // main idea: BFS
+// only when the neighbor node...
+// 1. is still at the gameboard
+// 2. is at the valid position
+// 3. is unvisited
+// 4. is not occupied by other buttons
+// then we consider the node as reachable and then handle it
+// after BFS, if the destination is not at the visited record,
+// then it's obviously not reachable,
+// thus is an invalid path
 bool GameBoard::isValidPath(const Location &start, const Location &destination)
 {
+    // to avoid wasting the algorithm efficiency:
+    // invalid loc won't form valid path
     if(!isValidLocations(start, destination)){return false;}
-
+    // visited record
     std::set<Location> visited;
+    // a queue for handling nodes; FIFO
     std::queue<Location> handleQ;
+    // initialize the queue
     handleQ.push(start);
 
     while (!handleQ.empty()) {
@@ -131,23 +157,28 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
 
         // visit the neighbor nodes
         for(int i = 0; i < 4; i++){
+            // up/down/left/right neighbors of the current node
             int xOfNeighbor = currentNode.x + DX[i];
             int yOfNeighbor = currentNode.y + DY[i];
             // out of the border?
+            // then it is not a valid neighbor, no need to handle
             if(xOfNeighbor < 0 || xOfNeighbor >= (int)COLUMNS
                     || yOfNeighbor < 0 || yOfNeighbor >= (int)ROWS){
                 continue;
             }
             // invalid position?
+            // then it is not a valid neighbor, no need to handle
             Location currNeighbor = {(unsigned int)xOfNeighbor, (unsigned int)yOfNeighbor};
             if(invalidLoc_.find(currNeighbor) != invalidLoc_.end()){
                 continue;
             }
             // visited?
+            // then no need to handle
             if(visited.find(currNeighbor) != visited.end()){
                 continue;
             }
             // not empty? (not nullptr)
+            // then it is not a valid neighbor, no need to handle
             if(currNeighbor != start && board_[yOfNeighbor][xOfNeighbor] != nullptr){
                 continue;
             }

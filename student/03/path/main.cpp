@@ -1,3 +1,28 @@
+/* Path
+ *
+ * Desc:
+ *  This program generates a Path puzzle. The board is ROWS x COLUMNS (5x4),
+ * and every round the player chooses a source point and a target point
+ * (totally four numbers), making the given button to be moved to the target
+ * position (if possible). The game checks if the user-given move can be made.
+ *  At start all green buttons are on the top row, and all red buttons are on
+ * the bottom row. Game will end when all green buttons have been moved to the
+ * bottom row, and all red buttons to the top row. It is not allowed to move a
+ * button over another button.
+ *  When printing the game board, green button is represented by 'G', red
+ * button by 'R', empty hole by 'o', and unused position by empty space.
+ *
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *
+ * */
+
 #include "gameboard.hh"
 #include <iostream>
 
@@ -44,8 +69,6 @@ void playGame(GameBoard& gb)
             p2.x = stoi(command) - 1;
             cin >> command;
             p2.y = stoi(command) - 1;
-            /*//CHANGED for test only
-            gb.check24(); */
         }
         catch (invalid_argument const& ex)
         {
