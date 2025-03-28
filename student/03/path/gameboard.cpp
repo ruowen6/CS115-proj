@@ -123,6 +123,7 @@ bool GameBoard::move(const Location &start, const Location &destination)
     return true;
 }
 
+// for test only
 std::string GameBoard::getBoardPrint()
 {
     std::string toBePrinted = "";
@@ -150,6 +151,7 @@ std::string GameBoard::getBoardPrint()
     return toBePrinted;
 }
 
+// for test only
 std::string GameBoard::getPiece(const Location& node)
 {
     if(invalidLoc_.find(node) != invalidLoc_.end()){
