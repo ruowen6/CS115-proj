@@ -13,13 +13,18 @@
 #include <iostream>
 #include <queue>
 
-// direction offset, to implement the up/down/left/right neighbor
+// direction offset, to implement the up/down/left/right neighbors
 // of the current node in BFS
 const int DX[4] = {0, 0, -1, 1};
 const int DY[4] = {-1, 1, 0, 0};
 
 GameBoard::GameBoard()
 {
+    // form a ROWS * COLUMNS size game board
+    board_.resize(ROWS);
+    for (auto& row : board_) {
+        row.resize(COLUMNS, nullptr);
+    }
 }
 
 GameBoard::~GameBoard()
@@ -28,11 +33,6 @@ GameBoard::~GameBoard()
 
 void GameBoard::initialFill()
 {
-    // form a ROWS * COLUMNS size game board
-    board_.resize(ROWS);
-    for (auto& row : board_) {
-        row.resize(COLUMNS, nullptr);
-    }
     // top row: full of greens
     for(auto& top : board_[0]){
         top = std::make_shared<Button>(ButtonColor::GREEN);
@@ -98,11 +98,10 @@ bool GameBoard::isValidLocations(const Location& start, const Location& destinat
     std::vector<unsigned int> checkListX = {start.x, destination.x};
     std::vector<unsigned int> checkListY = {start.y, destination.y};
     for(auto& i : checkListX){
-        // (unsigned int will never be negative...)
-        if(i >= COLUMNS /* || i < 0*/ ){return false;}
+        if(i >= COLUMNS){return false;}
     }
     for(auto& j : checkListY){
-        if(j >= ROWS /* || j < 0*/){return false;}
+        if(j >= ROWS){return false;}
     }
 
     // case: at least one of the start/des pt are on the forbidden pos
@@ -180,18 +179,19 @@ std::string GameBoard::getPiece(const Location& node)
 
 // --- Below is my private function for checking if the path is valid ---
 
-// Main idea: BFS
-// Only when the neighbor node...
-// 1. is still at the gameboard
-// 2. is at the valid position
-// 3. is not occupied by other buttons
-// then we consider the node as reachable
-// and if it
-// 4. is unvisited
-// then we handle it (BFS logic)
-// After BFS, if the destination is not in the visited record,
-// then it's obviously not reachable,
-// thus is an invalid path
+/* Main idea: BFS
+ * Only when the neighbor node...
+ * 1. ...is still at the gameboard
+ * 2. ...is at the valid position
+ * 3. ...is not occupied by other buttons
+ * then we consider the node as reachable
+ * and if it
+ * 4. ...is unvisited
+ * then we handle it (BFS logic)
+ * After BFS, if the destination is not in the visited record,
+ * then it's obviously not reachable,
+ * thus is an invalid path
+ */
 bool GameBoard::isValidPath(const Location &start, const Location &destination)
 {
     // invalid loc can't form valid path
@@ -230,7 +230,7 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             }
             // case: not empty? (not nullptr)
             // then it is not a valid neighbor, no need to handle
-            if(currNeighbor != start // this might happen and should not  affect
+            if(currNeighbor != start // this might happen and should not affect
                     && board_[yOfNeighbor][xOfNeighbor] != nullptr){
                 continue;
             }
@@ -243,8 +243,8 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             visited.insert(currNeighbor);
             handleQ.push(currNeighbor);
         }
-    }
-    // ... BFS ends.
+    }// ... BFS ends.
+
     // If the reachable locations list has our target dest pt
     // i.e. with the given start pt, the dest pt is reachable
     // then it's a valid path
