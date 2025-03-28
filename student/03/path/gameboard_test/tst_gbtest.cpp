@@ -60,7 +60,7 @@ void gbtest::cleanupTestCase()
 {
 }
 /**
- * @brief gbtest::testMoveSuccess
+ * @brief gbtest::testMoveSuccess gives only the success move cases
  */
 void gbtest::testMoveSuccess()
 {
@@ -93,12 +93,18 @@ void gbtest::testMoveSuccess()
     QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
 }
 
+/**
+ * @brief gbtest::testMoveFail gives only the failed move cases;
+ * one due to destination pt not empty,
+ * one due to destination pt is one of the forbidden loc
+ */
 void gbtest::testMoveFail()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
-    bool result1 = testGame_.move({1, 0}, {1, 4}); // dest ocupied
-    QVERIFY(result1 == false);
+    bool result1 = testGame_.move({1, 0}, {1, 4}); // dest occupied
+    QVERIFY2(result1 == false,
+             "Move should fail: dest pt has been occupied.");
     // button remained the same to initial status
     QVERIFY2(testGame_.getPiece({1, 0}) == "G",
              "Move failed; start button should not be changed.");
@@ -107,7 +113,8 @@ void gbtest::testMoveFail()
              "Move failed; dest button should not be changed.");
 
     bool result2 = testGame_.move({1, 4}, {3, 3}); // dest forbidden
-    QVERIFY(result2 == false);
+    QVERIFY2(result2 == false,
+             "Move should fail: dest pt is forbidden.");
 
     std::string expectedOutput
                    =  "===============\n";
@@ -122,12 +129,16 @@ void gbtest::testMoveFail()
     QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
 }
 
+/**
+ * @brief gbtest::testMove tests a series of moves
+ * containing both successful and failed moves.
+ * The final board status is different from the initial status.
+ */
 void gbtest::testMove()
 {
     QFETCH(Location, start);
     QFETCH(Location, destination);
     QFETCH(bool, expectedResult);
-
 
     bool result = testGame_.move(start, destination);
     // if visualize the gameboard:
@@ -136,6 +147,10 @@ void gbtest::testMove()
     QCOMPARE(result, expectedResult);
 }
 
+/**
+ * @brief gbtest::testMove_data supports the testMove data-driven test.
+ * The data (previous 5 rows) is same to Plussa auto test #4
+ */
 void gbtest::testMove_data()
 {
     testGame_ = GameBoard();
@@ -153,6 +168,10 @@ void gbtest::testMove_data()
 
 }
 
+/**
+ * @brief gbtest::testInitialFill tests the expected visualization
+ * of the game board and some specific buttons.
+ */
 void gbtest::testInitialFill()
 {
     testGame_ = GameBoard();
@@ -173,6 +192,16 @@ void gbtest::testInitialFill()
     QCOMPARE(testGame_.getPiece({2, 2}), "o");
 }
 
+/**
+ * @brief gbtest::testLocations tests the functionality of
+ * isValidLocations method with 4 groups of location pairs:
+ * 1. valid;
+ * (=== invalid ===)
+ * 2. out of bounds;
+ * 3. forbidden loc;
+ * 4. start/dest emptiness;
+ * 5. same locations
+ */
 void gbtest::testLocations()
 {
     QFETCH(Location, start);
@@ -183,6 +212,9 @@ void gbtest::testLocations()
     QCOMPARE(result, expectedResult);
 }
 
+/**
+ * @brief gbtest::testLocations_data supports the testLocations data-driven test.
+ */
 void gbtest::testLocations_data()
 {
     testGame_ = GameBoard();
@@ -212,11 +244,17 @@ void gbtest::testLocations_data()
     QTest::newRow("Start empt.") << Location{1, 1} << Location{1, 3} << false;
     QTest::newRow("Both invalid") << Location{2, 2} << Location{1, 4} << false;
 
-    // not the same locations
+    // the same locations
     QTest::newRow("Same nodes") << Location{0, 0} << Location{0, 0} << false;
     QTest::newRow("Same nodes") << Location{1, 1} << Location{1, 1} << false;
 }
 
+/**
+ * @brief gbtest::testGameComplete aims to test
+ * the isGameOver method, but it is made with quite
+ * a series of move operations (contains success and fail moves)
+ * It tests move() meanwhile.
+ */
 void gbtest::testGameComplete()
 {
     QFETCH(Location, start);
@@ -232,6 +270,10 @@ void gbtest::testGameComplete()
     QCOMPARE(actualGameStatus, expectedGameStatus);
 }
 
+/**
+ * @brief gbtest::testGameComplete_data supports the testGameComplete data-driven test.
+ * The data is same to Plussa auto test #5
+ */
 void gbtest::testGameComplete_data()
 {
     testGame_ = GameBoard();
