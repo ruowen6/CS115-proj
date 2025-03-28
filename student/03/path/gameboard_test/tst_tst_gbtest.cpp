@@ -20,6 +20,8 @@ private slots:
     void init();
     // void cleanup();
 
+    void testInitialFill();
+
     // loc: outside the border; forbidden loc; start/dest emptiness
     void testLocations_data();
     void testLocations();
@@ -57,6 +59,25 @@ void tst_gbtest::init()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
+}
+
+void tst_gbtest::testInitialFill()
+{
+    testGame_.initialFill();
+    std::string expectedOutput
+                   =  "===============\n";
+    expectedOutput += "|   | 1 2 3 4 |\n";
+    expectedOutput += "---------------\n";
+    expectedOutput += "| 1 | G G G G |\n";
+    expectedOutput += "| 2 |   o     |\n";
+    expectedOutput += "| 3 |   o o   |\n";
+    expectedOutput += "| 4 |   o     |\n";
+    expectedOutput += "| 5 | R R R R |\n";
+    expectedOutput += "===============\n";
+    QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
+    QCOMPARE(testGame_.getPiece({0, 0}), "G");
+    QCOMPARE(testGame_.getPiece({3, 4}), "R");
+    QCOMPARE(testGame_.getPiece({2, 2}), "o");
 }
 
 void tst_gbtest::testLocations_data()
@@ -107,6 +128,7 @@ void tst_gbtest::testLocations()
 void tst_gbtest::testMoveSuccess()
 {
     bool result1 = testGame_.move({1, 0}, {2, 2});
+    // button switched successfully
     QCOMPARE(testGame_.getPiece({1, 0}), "o");
     QCOMPARE(testGame_.getPiece({2, 2}), "G");
     bool result2 = testGame_.move({1, 4}, {1, 0});
@@ -127,7 +149,7 @@ void tst_gbtest::testMoveSuccess()
 
 void tst_gbtest::testMoveFail()
 {
-    bool result1 = testGame_.move({1, 0}, {1, 4});
+    bool result1 = testGame_.move({1, 0}, {1, 4}); // dest ocupied
     QCOMPARE(testGame_.getPiece({1, 0}), "G");
     QCOMPARE(testGame_.getPiece({1, 4}), "R");
     bool result2 = testGame_.move({1, 4}, {3, 3}); // dest forbidden
@@ -148,6 +170,30 @@ void tst_gbtest::testMoveFail()
 
 void tst_gbtest::testMoveSequential()
 {
+    bool result1 = testGame_.move({1, 1}, {2, 2}); // invalid loc
+    QVERIFY(result1 == false);
+    bool result2 = testGame_.move({1, 0}, {1, 3}); // valid move
+    QVERIFY(result2 == true);
+    bool result3 = testGame_.move({1, 4}, {1, 0}); // blocked move
+    QVERIFY(result3 == false);
+    bool result4 = testGame_.move({1, 3}, {2, 2}); // valid move
+    QVERIFY(result4 == true);
+    bool result5 = testGame_.move({1, 4}, {1, 0}); // valid move
+    QVERIFY(result5 == true);
+    bool result6 = testGame_.move({5, 5}, {0, 0}); // out of bounds
+    QVERIFY(result6 == false);
+
+    std::string expectedOutput
+                   =  "===============\n";
+    expectedOutput += "|   | 1 2 3 4 |\n";
+    expectedOutput += "---------------\n";
+    expectedOutput += "| 1 | G R G G |\n";
+    expectedOutput += "| 2 |   o     |\n";
+    expectedOutput += "| 3 |   o G   |\n";
+    expectedOutput += "| 4 |   o     |\n";
+    expectedOutput += "| 5 | R o R R |\n";
+    expectedOutput += "===============\n";
+    QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
 
 }
 
@@ -158,9 +204,8 @@ void tst_gbtest::testMove_data()
     QTest::addColumn<bool>("expectedResult");
 
     QTest::newRow("Invalid pos -> blocked move 1")
-            << Location{1, 1} << Location{2, 2} << false;
-
-    QTest::newRow("valid move 1") << Location{1, 0} << Location{1, 3} << true;
+            << Location{1, 1} << Location{3, 3} << false;
+    QTest::newRow("valid move 1") << Location{0, 4} << Location{1, 3} << true;
 
     QTest::newRow("blocked move 2") << Location{1, 4} << Location{1, 0} << false;
 
