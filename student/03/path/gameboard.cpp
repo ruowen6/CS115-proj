@@ -13,6 +13,8 @@
 #include <iostream>
 #include <queue>
 
+// direction offset, to implement the up/down/left/right neighbor
+// of the current node in BFS
 const int DX[4] = {0, 0, -1, 1};
 const int DY[4] = {-1, 1, 0, 0};
 
@@ -43,39 +45,42 @@ void GameBoard::initialFill()
 
 void GameBoard::print() const
 {
+    // col head nums
     std::cout << "===============" << std::endl
               << "|   | 1 2 3 4 |" << std::endl
               << "---------------" << std::endl;
 
     for(unsigned int i = 0; i < ROWS; i++){
+        // row head nums
         std::cout << "| " << i + 1 << " | ";
         for(unsigned int j = 0; j < COLUMNS; j++){
             std::string sign;
             Location currentLoc = {j, i};
-            // if the current location is invalid
+            // if the current location is forbidden
             if(invalidLoc_.find(currentLoc) != invalidLoc_.end()){
                 sign = " ";
             }
+            // no button
             else if(board_[i][j] == nullptr){sign = "o";}
+            // has button here
             else {sign = board_[i][j]->getSymbol();}
             std::cout << sign << " ";
         }
         std::cout << "|" << std::endl;
     }
-
     std::cout << "===============" << std::endl;
 }
 
 bool GameBoard::isGameOver() const
 {
-    // top row: full of reds
+    // check if top row: no empty and full of reds
     for(auto& top : board_[0]){
         if(!top){return false;}
         if(top->getColor() != ButtonColor::RED){
             return false;
         }
     }
-    // bottom row: full of greens
+    // check if bottom row: no empty and full of greens
     for(auto& top : board_[ROWS - 1]){
         if(!top){return false;}
         if(top->getColor() != ButtonColor::GREEN){
@@ -87,26 +92,27 @@ bool GameBoard::isGameOver() const
 
 bool GameBoard::isValidLocations(const Location& start, const Location& destination) const
 {
-    // same points start and des
+    // case: same points start and des
     if(start == destination){return false;}
+    // case: out of bounds
     std::vector<unsigned int> checkListX = {start.x, destination.x};
     std::vector<unsigned int> checkListY = {start.y, destination.y};
     for(auto& i : checkListX){
-        // unsigned int will never be negative
-        if(i > 3 /* || i < 0*/ ){return false;}
+        // (unsigned int will never be negative...)
+        if(i >= COLUMNS /* || i < 0*/ ){return false;}
     }
     for(auto& j : checkListY){
-        if(j > 4 /* || j < 0*/){return false;}
+        if(j >= ROWS /* || j < 0*/){return false;}
     }
 
-    // at least one of the start/des pt are out of the board
+    // case: at least one of the start/des pt are on the forbidden pos
     if(invalidLoc_.find(start) != invalidLoc_.end()
             || invalidLoc_.find(destination) != invalidLoc_.end()){
         return false;
     }
-    // start pt is empty
+    // case: start pt is empty
     if(board_[start.y][start.x] == nullptr){return false;}
-    // des pt is NOT empty
+    // case: dest pt is NOT empty
     if(board_[destination.y][destination.x] != nullptr){return false;}
 
     return true;
@@ -116,7 +122,8 @@ bool GameBoard::move(const Location &start, const Location &destination)
 {
     if(!isValidLocations(start, destination)){return false;}
     if(!isValidPath(start, destination)){return false;}
-    // operations: remove the button at start; add same button at des
+    // only when the locations and path are available,
+    // remove the button at start; add the same button at dest
     std::shared_ptr<Button> currentButton = board_[start.y][start.x];
     board_[start.y][start.x] = nullptr;
     board_[destination.y][destination.x] = currentButton;
@@ -167,23 +174,25 @@ std::string GameBoard::getPiece(const Location& node)
 }
 
 
-// ---- Below is my private function for checking whether the path is valid
+// --- Below is my private function for checking if the path is valid ---
 
-// main idea: BFS
-// only when the neighbor node...
+// Main idea: BFS
+// Only when the neighbor node...
 // 1. is still at the gameboard
 // 2. is at the valid position
-// 3. is unvisited
-// 4. is not occupied by other buttons
-// then we consider the node as reachable and then handle it
-// after BFS, if the destination is not at the visited record,
+// 3. is not occupied by other buttons
+// then we consider the node as reachable
+// and if it
+// 4. is unvisited
+// then we handle it (BFS logic)
+// After BFS, if the destination is not in the visited record,
 // then it's obviously not reachable,
 // thus is an invalid path
 bool GameBoard::isValidPath(const Location &start, const Location &destination)
 {
-    // to avoid wasting the algorithm efficiency:
-    // invalid loc won't form valid path
+    // invalid loc can't form valid path
     if(!isValidLocations(start, destination)){return false;}
+    // BFS starts
     // visited record
     std::set<Location> visited;
     // a queue for handling nodes; FIFO
@@ -202,26 +211,26 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             // up/down/left/right neighbors of the current node
             int xOfNeighbor = currentNode.x + DX[i];
             int yOfNeighbor = currentNode.y + DY[i];
-            // out of the border?
+            // case: out of the border?
             // then it is not a valid neighbor, no need to handle
             if(xOfNeighbor < 0 || xOfNeighbor >= (int)COLUMNS
                     || yOfNeighbor < 0 || yOfNeighbor >= (int)ROWS){
                 continue;
             }
-            // invalid position?
+            // case: invalid position?
             // then it is not a valid neighbor, no need to handle
             Location currNeighbor = {(unsigned int)xOfNeighbor, (unsigned int)yOfNeighbor};
             if(invalidLoc_.find(currNeighbor) != invalidLoc_.end()){
                 continue;
             }
-            // visited?
-            // then no need to handle
-            if(visited.find(currNeighbor) != visited.end()){
-                continue;
-            }
-            // not empty? (not nullptr)
+            // case: not empty? (not nullptr)
             // then it is not a valid neighbor, no need to handle
             if(currNeighbor != start && board_[yOfNeighbor][xOfNeighbor] != nullptr){
+                continue;
+            }
+            // case: visited?
+            // then no need to handle again
+            if(visited.find(currNeighbor) != visited.end()){
                 continue;
             }
             // now we can assure that this neighbor node "exists" and unvisited
@@ -229,8 +238,9 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             handleQ.push(currNeighbor);
         }
     }
-    // BFS end
-    // if the reachable locations list has our target des pt
+    // ... BFS ends.
+    // If the reachable locations list has our target dest pt
+    // i.e. with the given start pt, the dest pt is reachable
     // then it's a valid path
     if(visited.find(destination) != visited.end()){
         return true;
