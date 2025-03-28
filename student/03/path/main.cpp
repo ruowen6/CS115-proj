@@ -37,12 +37,15 @@ const string GAME_OVER = "Game over. Congratulations!";
 const string MOVES_MADE = " move(s) made.";
 
 
-// Enable the user to play the game.
-// Until the game is over, read user commands and move the given buttons,
-// if possible.
-// After each move, print the game board again.
-// As the game is over or the user gives the quit command,
-// print the number of moves made.
+/**
+ * @brief playGame Enable the user to play the game.
+ * Until the game is over, read user commands and move the given buttons,
+ * if possible.
+ * After each move, print the game board again.
+ * As the game is over or the user gives the quit command,
+ * print the number of moves made.
+ * @param gb
+ */
 void playGame(GameBoard& gb)
 {
     Location p1 = {0, 0};

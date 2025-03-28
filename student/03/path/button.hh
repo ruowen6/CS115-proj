@@ -22,24 +22,40 @@ enum class ButtonColor {GREEN, RED};
 class Button
 {
 public:
-    // Constructor
+    /**
+     * @brief Button - Constructor
+     */
     Button();
 
-    // Constructor with specified color.
-    // Initialize the button with given color
+    /**
+     * @brief Button - Constructor with specified color.
+     * Initialize the button with given color
+     * @param color is the specific color of the button we want to create
+     */
     Button(ButtonColor color);
 
-    // Destructor
+    /**
+     * @brief ~Button - Destructor
+     */
     virtual ~Button();
 
-    // Return the color (GREEN/RED) of the button.
-    // Help to handle the abstraction of getSymbol()
+    /**
+     * @brief getColor tells the color of this button
+     * (Helps to handle the abstraction of getSymbol())
+     * @return the color (GREEN/RED) of the button.
+     */
     ButtonColor getColor();
-    // Return the color symbol (G/R) of the button
+
+    /**
+     * @brief getSymbol tells the color symbol (G/R) of this button
+     * @return G for GREEN button or R for RED button
+     */
     std::string getSymbol();
 
 private:
-    // Color of the button.
+    /**
+     * @brief color_ stores color of the current button
+     */
     ButtonColor color_;
 };
 

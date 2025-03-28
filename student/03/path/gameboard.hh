@@ -127,6 +127,7 @@ private:
      * are not available but in the range of indexes
      * i.e. all the forbidden (unavailable) locations on the gameboard
      * which are not the out of bounds ones
+     * (arranged in a visualized way)
      */
     std::set<Location> invalidLoc_ =
             {{0, 1}, /*o*/ {2, 1}, {3, 1},
