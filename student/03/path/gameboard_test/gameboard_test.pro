@@ -6,9 +6,10 @@ CONFIG -= app_bundle
 
 TEMPLATE = app
 
-SOURCES +=  tst_tst_gbtest.cpp \
+SOURCES +=  \
             ../gameboard.cpp \
-            ../button.cpp
+            ../button.cpp \
+            tst_gbtest.cpp
 
 HEADERS += ../gameboard.hh \
             ../button.hh

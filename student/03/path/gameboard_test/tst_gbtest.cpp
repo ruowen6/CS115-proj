@@ -6,13 +6,13 @@
 
 Q_DECLARE_METATYPE(Location)
 
-class tst_gbtest : public QObject
+class gbtest : public QObject
 {
     Q_OBJECT
 
 public:
-    tst_gbtest();
-    ~tst_gbtest();
+    gbtest();
+    ~gbtest();
 
 private slots:
     void initTestCase();
@@ -41,25 +41,25 @@ private:
     GameBoard testGame_;
 };
 
-tst_gbtest::tst_gbtest()
+gbtest::gbtest()
 {
 }
 
-tst_gbtest::~tst_gbtest()
+gbtest::~gbtest()
 {
 }
 
-void tst_gbtest::initTestCase()
+void gbtest::initTestCase()
 {
     qRegisterMetaType<Location>("Location");
 }
 
-void tst_gbtest::cleanupTestCase()
+void gbtest::cleanupTestCase()
 {
 }
 
 
-void tst_gbtest::testInitialFill()
+void gbtest::testInitialFill()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -79,7 +79,7 @@ void tst_gbtest::testInitialFill()
     QCOMPARE(testGame_.getPiece({2, 2}), "o");
 }
 
-void tst_gbtest::testGameComplete_data()
+void gbtest::testGameComplete_data()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -170,7 +170,7 @@ void tst_gbtest::testGameComplete_data()
             << Location{2, 2} << Location{1, 4} << true << true;
 }
 
-void tst_gbtest::testGameComplete()
+void gbtest::testGameComplete()
 {
     QFETCH(Location, start);
     QFETCH(Location, destination);
@@ -185,7 +185,7 @@ void tst_gbtest::testGameComplete()
     QCOMPARE(actualGameStatus, expectedGameStatus);
 }
 
-void tst_gbtest::testLocations_data()
+void gbtest::testLocations_data()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -219,7 +219,7 @@ void tst_gbtest::testLocations_data()
     QTest::newRow("Same nodes") << Location{1, 1} << Location{1, 1} << false;
 }
 
-void tst_gbtest::testLocations()
+void gbtest::testLocations()
 {
     QFETCH(Location, start);
     QFETCH(Location, destination);
@@ -229,7 +229,7 @@ void tst_gbtest::testLocations()
     QCOMPARE(result, expectedResult);
 }
 
-void tst_gbtest::testMoveSuccess()
+void gbtest::testMoveSuccess()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -253,7 +253,7 @@ void tst_gbtest::testMoveSuccess()
     QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
 }
 
-void tst_gbtest::testMoveFail()
+void gbtest::testMoveFail()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -276,7 +276,7 @@ void tst_gbtest::testMoveFail()
     QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
 }
 
-void tst_gbtest::testMove_data()
+void gbtest::testMove_data()
 {
     testGame_ = GameBoard();
     testGame_.initialFill();
@@ -298,7 +298,7 @@ void tst_gbtest::testMove_data()
 
 }
 
-void tst_gbtest::testMove()
+void gbtest::testMove()
 {
     QFETCH(Location, start);
     QFETCH(Location, destination);
@@ -313,6 +313,6 @@ void tst_gbtest::testMove()
 }
 
 
-QTEST_APPLESS_MAIN(tst_gbtest)
+QTEST_APPLESS_MAIN(gbtest)
 
-#include "tst_tst_gbtest.moc"
+#include "tst_gbtest.moc"
