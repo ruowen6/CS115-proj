@@ -1,4 +1,5 @@
-/*
+/* GameBoard (class)
+ *
  * Program author
  * Name: Ruowen Liu
  * Student number: 152273523
@@ -33,6 +34,11 @@ GameBoard::~GameBoard()
 
 void GameBoard::initialFill()
 {
+    // Initialize the empty game board
+    board_.resize(ROWS);
+    for (auto& row : board_) {
+        row.resize(COLUMNS, nullptr);
+    }
     // top row: full of greens
     for(auto& top : board_[0]){
         top = std::make_shared<Button>(ButtonColor::GREEN);

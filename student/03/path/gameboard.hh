@@ -1,4 +1,5 @@
-/*
+/* GameBoard (class)
+ *
  * Program author
  * Name: Ruowen Liu
  * Student number: 152273523
@@ -22,7 +23,7 @@ const unsigned int ROWS = 5;
 const unsigned int COLUMNS = 4;
 
 // Given in our Plussa but modified:
-// added "!=" (and removed "<"
+// added "!="
 struct Location
 {
     unsigned int x;

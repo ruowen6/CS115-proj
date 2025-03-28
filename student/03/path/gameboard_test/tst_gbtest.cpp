@@ -1,7 +1,16 @@
 /* gbtest
  *
  * Desc:
- * ...
+ *  This test program aims to test the general use cases for
+ * the GameBoard class used in the Path puzzle game.
+ *
+ *  The test cases cover:
+ *   - Valid and invalid button moves (unit tests & data-driven)
+ *   - Board initialization (initialFill)
+ *   - Validity of user-given location pairs (isValidLocations)
+ *   - Game completion detection (isGameOver)
+ *
+ *  QTest is used with both unit tests and data-driven test.
  *
  * Program author
  * Name: Ruowen Liu
@@ -11,7 +20,7 @@
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *
+ *  This file is intended to be placed under student/03/path/gameboard_test/
  * */
 
 #include <QtTest>
@@ -20,6 +29,7 @@
 #include "../button.hh"
 #include <iostream>
 
+// register the struct Location
 Q_DECLARE_METATYPE(Location)
 
 class gbtest : public QObject
@@ -69,6 +79,7 @@ gbtest::~gbtest()
 
 void gbtest::initTestCase()
 {
+    // register the custom type 'Location' for data-driven QTest usage
     qRegisterMetaType<Location>("Location");
 }
 
@@ -124,7 +135,6 @@ void gbtest::testMoveFail()
     // button remained the same to initial status
     QVERIFY2(testGame_.getPiece({1, 0}) == "G",
              "Move failed; start button should not be changed.");
-    // QCOMPARE(testGame_.getPiece({1, 4}), "R");
     QVERIFY2(testGame_.getPiece({1, 4}) == "R",
              "Move failed; dest button should not be changed.");
 
@@ -165,7 +175,7 @@ void gbtest::testMove()
 
 /**
  * @brief gbtest::testMove_data supports the testMove data-driven test.
- * The data (previous 5 rows) is same to Plussa auto test #4
+ * The data (previous 5 rows) are same to Plussa auto test #4
  */
 void gbtest::testMove_data()
 {
@@ -202,15 +212,19 @@ void gbtest::testInitialFill()
     expectedOutput += "| 4 |   o     |\n";
     expectedOutput += "| 5 | R R R R |\n";
     expectedOutput += "===============\n";
-    QCOMPARE(testGame_.getBoardPrint(), expectedOutput);
-    QCOMPARE(testGame_.getPiece({0, 0}), "G");
-    QCOMPARE(testGame_.getPiece({3, 4}), "R");
-    QCOMPARE(testGame_.getPiece({2, 2}), "o");
+    QVERIFY2(testGame_.getBoardPrint() == expectedOutput,
+             "The board looks incorrect at the initial status.");
+    QVERIFY2(testGame_.getPiece({0, 0}) == "G",
+             "Wrong button sign");
+    QVERIFY2(testGame_.getPiece({3, 4}) == "R",
+             "Wrong button sign");
+    QVERIFY2(testGame_.getPiece({2, 2}) == "o",
+             "Wrong button sign");
 }
 
 /**
  * @brief gbtest::testLocations tests the functionality of
- * isValidLocations method with 4 groups of location pairs:
+ * isValidLocations method with 5 groups of location pairs:
  * 1. valid;
  * (=== invalid ===)
  * 2. out of bounds;
@@ -260,7 +274,7 @@ void gbtest::testLocations_data()
     QTest::newRow("Start empt.") << Location{1, 1} << Location{1, 3} << false;
     QTest::newRow("Both invalid") << Location{2, 2} << Location{1, 4} << false;
 
-    // the same locations
+    // the same start and destination locations
     QTest::newRow("Same nodes") << Location{0, 0} << Location{0, 0} << false;
     QTest::newRow("Same nodes") << Location{1, 1} << Location{1, 1} << false;
 }
@@ -268,7 +282,7 @@ void gbtest::testLocations_data()
 /**
  * @brief gbtest::testGameComplete aims to test
  * the isGameOver method, but it is made with quite
- * a series of move operations (contains success and fail moves)
+ * a series of move operations (contains success and fail moves).
  * It tests move() meanwhile.
  */
 void gbtest::testGameComplete()
@@ -288,7 +302,7 @@ void gbtest::testGameComplete()
 
 /**
  * @brief gbtest::testGameComplete_data supports the testGameComplete data-driven test.
- * The data (success moves) is same to Plussa auto test #5
+ * The data (success moves) are same to Plussa auto test #5
  */
 void gbtest::testGameComplete_data()
 {

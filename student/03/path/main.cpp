@@ -20,7 +20,8 @@
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *
+ *  The only part changed in this main.cpp file is the head comments
+ *  of playGame function. All other codes remain the same.
  * */
 
 #include "gameboard.hh"

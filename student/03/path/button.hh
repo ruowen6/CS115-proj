@@ -1,4 +1,5 @@
-/*
+/* Button (class)
+ *
  * Program author
  * Name: Ruowen Liu
  * Student number: 152273523
