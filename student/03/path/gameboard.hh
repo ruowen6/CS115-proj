@@ -21,7 +21,8 @@
 const unsigned int ROWS = 5;
 const unsigned int COLUMNS = 4;
 
-// Given in our Plussa
+// Given in our Plussa but modified:
+// added "!=" and removed "<"
 struct Location
 {
     unsigned int x;
@@ -31,11 +32,6 @@ struct Location
     }
     bool operator!=(const Location& rhs) const{
         return !((x == rhs.x) && (y == rhs.y));
-    }
-    // here the comparison is not as same as what was given in Plussa
-    // the y-coord decides far or near
-    bool operator<(const Location& rhs) const{
-        return (y < rhs.y) || (y == rhs.y && x < rhs.x);
     }
 };
 

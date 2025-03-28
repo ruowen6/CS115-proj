@@ -130,7 +130,7 @@ bool GameBoard::move(const Location &start, const Location &destination)
     return true;
 }
 
-// for test only
+// for test only; same to print()
 std::string GameBoard::getBoardPrint()
 {
     std::string toBePrinted = "";
@@ -161,15 +161,19 @@ std::string GameBoard::getBoardPrint()
 // for test only
 std::string GameBoard::getPiece(const Location& node)
 {
+    // when the node is one of the forbidden ones
     if(invalidLoc_.find(node) != invalidLoc_.end()){
-        return "x";
+        return "x"; // NOT the game's logic!! only for easier test
     }
+    // when out of the game board bounds
     if(node.x >= COLUMNS || node.y >= ROWS){
         return "x";
     }
+    // when the position is valid and empty
     if(!board_[node.y][node.x]){
         return "o";
     }
+    // when there is a button here
     return board_[node.y][node.x]->getSymbol();
 }
 
@@ -203,7 +207,7 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
     while (!handleQ.empty()) {
         Location currentNode = handleQ.front();
         handleQ.pop();
-
+        // the dest is being accessing right now, i.e. dest must be reachable
         if(currentNode == destination){return true;}
 
         // visit the neighbor nodes
@@ -219,13 +223,15 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             }
             // case: invalid position?
             // then it is not a valid neighbor, no need to handle
-            Location currNeighbor = {(unsigned int)xOfNeighbor, (unsigned int)yOfNeighbor};
+            Location currNeighbor
+                    = {(unsigned int)xOfNeighbor, (unsigned int)yOfNeighbor};
             if(invalidLoc_.find(currNeighbor) != invalidLoc_.end()){
                 continue;
             }
             // case: not empty? (not nullptr)
             // then it is not a valid neighbor, no need to handle
-            if(currNeighbor != start && board_[yOfNeighbor][xOfNeighbor] != nullptr){
+            if(currNeighbor != start // this might happen and should not  affect
+                    && board_[yOfNeighbor][xOfNeighbor] != nullptr){
                 continue;
             }
             // case: visited?
