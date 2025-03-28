@@ -96,7 +96,8 @@ bool GameBoard::isGameOver() const
     return true;
 }
 
-bool GameBoard::isValidLocations(const Location& start, const Location& destination) const
+bool GameBoard::isValidLocations(const Location& start,
+                                 const Location& destination) const
 {
     // case: same points start and des
     if(start == destination){return false;}
@@ -198,7 +199,8 @@ std::string GameBoard::getPiece(const Location& node)
  * then it's obviously not reachable,
  * thus is an invalid path
  */
-bool GameBoard::isValidPath(const Location &start, const Location &destination)
+bool GameBoard::isValidPath(const Location &start,
+                            const Location &destination)
 {
     // invalid loc can't form valid path
     if(!isValidLocations(start, destination)){return false;}
@@ -236,7 +238,7 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             }
             // case: not empty? (not nullptr)
             // then it is not a valid neighbor, no need to handle
-            if(currNeighbor != start // this might happen and should not affect
+            if(currNeighbor != start // it may happen and should not affect
                     && board_[yOfNeighbor][xOfNeighbor] != nullptr){
                 continue;
             }
@@ -245,7 +247,8 @@ bool GameBoard::isValidPath(const Location &start, const Location &destination)
             if(visited.find(currNeighbor) != visited.end()){
                 continue;
             }
-            // now we can assure that this neighbor node "exists" and unvisited
+            // now we can assure that this neighbor node "exists"
+            // and unvisited
             visited.insert(currNeighbor);
             handleQ.push(currNeighbor);
         }

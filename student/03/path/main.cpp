@@ -30,10 +30,13 @@
 using namespace std;
 
 // Constant outputs
-const string INPUT_TEXT = "Enter start point (x, y) and destination point (x, y), or q to quit: ";
+const string INPUT_TEXT =
+      "Enter start point (x, y) and destination point (x, y), or q to quit: ";
 const string INVALID_POINT = "Invalid start/destination point.";
-const string IDENTICAL_POINTS = "Given points are the same.";   // Actually useless
-const string CANNOT_MOVE = "There is no path between start point and destination point.";
+const string IDENTICAL_POINTS =
+      "Given points are the same.";   // Actually useless
+const string CANNOT_MOVE =
+      "There is no path between start point and destination point.";
 const string GAME_OVER = "Game over. Congratulations!";
 const string MOVES_MADE = " move(s) made.";
 
