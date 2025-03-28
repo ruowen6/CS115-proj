@@ -1,3 +1,19 @@
+/* gbtest
+ *
+ * Desc:
+ * ...
+ *
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *
+ * */
+
 #include <QtTest>
 // add necessary includes here
 #include "../gameboard.hh"
@@ -272,7 +288,7 @@ void gbtest::testGameComplete()
 
 /**
  * @brief gbtest::testGameComplete_data supports the testGameComplete data-driven test.
- * The data is same to Plussa auto test #5
+ * The data (success moves) is same to Plussa auto test #5
  */
 void gbtest::testGameComplete_data()
 {
