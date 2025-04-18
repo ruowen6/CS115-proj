@@ -17,6 +17,8 @@ public:
     virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
 
 private:
+    void check_slide(ChessBoard const& board, int dr, int dc,
+                     set<Coord>& moves, Coord start, ChessColor self_color) const;
 
 };
 

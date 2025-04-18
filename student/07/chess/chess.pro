@@ -15,6 +15,7 @@ SOURCES += \
     chesspiece.cpp \
     knight.cpp \
     main.cpp \
+    mainwindow.cpp \
     pawn.cpp \
     king.cpp \
     queen.cpp \
@@ -26,6 +27,7 @@ HEADERS += \
     chessboard.hh \
     chesspiece.hh \
     knight.hh \
+    mainwindow.hh \
     pawn.hh \
     king.hh \
     queen.hh \
@@ -38,3 +40,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     chess_icons.qrc
+
+FORMS += \
+    mainwindow.ui
