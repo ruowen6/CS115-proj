@@ -38,12 +38,14 @@ void MainWindow::piece_clicked(Coord clicked)
     if(chessgame_.get_game_state() != IN_PROGRESS){
         return;
     }
-    ui->statusLabel->setText("Re-click to cancel...");
+
     ChessBoard curr_board = chessgame_.get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
     if(selected_coord_ == NULL_COORD && curr_piece
             && curr_piece->get_color() == chessgame_.get_current_turn()){
+        std::string message = "Selecting: " + curr_piece->get_name() + "; Re-click to cancel...";
+        ui->operationLabel->setText(QString::fromStdString(message));
         selected_coord_ = clicked;
         auto curr_piece_button = tile_buttons_.at(clicked);
         curr_piece_button->setStyleSheet("background-color: red;");
@@ -60,6 +62,7 @@ void MainWindow::piece_clicked(Coord clicked)
         }
         selected_coord_ = NULL_COORD;
         moves_.clear();
+        ui->operationLabel->setText("...");
         return;
     }
     if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
@@ -69,6 +72,7 @@ void MainWindow::piece_clicked(Coord clicked)
         selected_coord_ = NULL_COORD;
         moves_.clear();
         update_status_text();
+        ui->operationLabel->setText("...");
     }
 }
 
@@ -94,9 +98,13 @@ void MainWindow::draw_gameboard()
 
 void MainWindow::update_status_text()
 {
+    std::string turn_message = "Black’s turn";
     switch (chessgame_.get_game_state()) {
     case IN_PROGRESS:
-        ui->statusLabel->setText(chessgame_.get_current_turn() == WHITE ? "White’s turn" : "Black’s turn");
+        if(chessgame_.get_current_turn() == WHITE){
+            turn_message = "White’s turn";
+        }
+        ui->statusLabel->setText(QString::fromStdString(turn_message));
         break;
     case WHITE_WIN:
         ui->statusLabel->setText("White wins!");
