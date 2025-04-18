@@ -1,6 +1,7 @@
 #include "mainwindow.hh"
 #include "ui_mainwindow.h"
 #include <iostream>
+#include <QTimer>
 
 const int ICON_SIZE = 50;
 
@@ -9,7 +10,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    chessgame_ = Chess();
+    // chessgame_ = Chess();
     // connect(ui->restartButton, &QPushButton::clicked, this, &MainWindow::on_restartButton_clicked);
     chessgame_.start_game();
     draw_gameboard();
@@ -59,15 +60,51 @@ void MainWindow::draw_grid(Coord pos)
 
     std::string icon_path;
 
+
+    std::string object_name = object_name_generator(pos);
+    bool is_black_grid = false;
+
+    if((pos.row + pos.col) % 2 == 0){
+        is_black_grid = true;
+    }
+
+    // make the filename
+    icon_path = PREFIX + object_name + SUFFIX;
+
+    QPixmap icon(QString::fromStdString(icon_path));
+    icon = icon.scaled(ICON_SIZE, ICON_SIZE);
+    QPushButton* piece = new QPushButton;
+    piece->setFixedSize(ICON_SIZE, ICON_SIZE);
+    piece->setIcon(icon);
+    piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
+    //piece->setStyleSheet("background-color: red;");
+    if(is_black_grid){
+        piece->setStyleSheet("background-color: grey;");
+    }
+    else{
+        piece->setStyleSheet("background-color: white;");
+    }
+    ui->boardLayout->addWidget(piece, pos.row, pos.col);
+    tile_buttons_.insert({pos, piece});
+}
+
+string MainWindow::object_name_generator(Coord pos)
+{
+    ChessBoard current_board = chessgame_.get_board();
+    auto current_piece = current_board.get_piece_at(pos);
+
     std::string piece_color;
     std::string piece_type;
     std::string piece_pos_color;
 
     std::string object_name;
+    // bool is_black_grid = false;
 
-    if((pos.row + pos.col) % 2 == 0){piece_pos_color = "bl";}
+    if((pos.row + pos.col) % 2 == 0){
+        piece_pos_color = "bl";
+        // is_black_grid = true;
+    }
     else{piece_pos_color = "wt";}
-
     // make the filename
     if(current_piece == nullptr){
         // empty pos
@@ -81,12 +118,6 @@ void MainWindow::draw_grid(Coord pos)
         piece_type = current_piece->get_name();
         object_name = piece_color + "-" + piece_type + "-on-" + piece_pos_color;
     }
-    icon_path = PREFIX + object_name + SUFFIX;
-
-    QPixmap icon(QString::fromStdString(icon_path));
-    icon = icon.scaled(ICON_SIZE, ICON_SIZE);
-    QLabel* label = new QLabel(QString::fromStdString(object_name), this);
-    label->setPixmap(icon);
-    ui->boardLayout->addWidget(label, pos.row, pos.col);
+    return object_name;
 }
 

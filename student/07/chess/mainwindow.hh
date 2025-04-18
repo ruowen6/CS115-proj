@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QGridLayout>
+#include <QPushButton>
 #include "chess.hh"
 
 namespace Ui {
@@ -20,15 +21,19 @@ public:
 private slots:
     void on_restartButton_clicked();
     void draw_gameboard();
-    void draw_grid(/* int row, int col */ Coord pos);
+
 
 private:
+    void draw_grid(/* int row, int col */ Coord pos);
+    std::string object_name_generator(Coord pos);
     Ui::MainWindow *ui;
     QWidget* central_;
     QGridLayout* layout_;
 
     Chess chessgame_;
-    Coord selected_coord_;
+    std::map<Coord, QPushButton*> tile_buttons_;
+    Coord selected_coord_ = NULL_COORD;
+
 
 };
 
