@@ -20,12 +20,17 @@ public:
 
 private slots:
     void on_restartButton_clicked();
+    void piece_clicked(Coord clicked);
     void draw_gameboard();
 
 
 private:
     void draw_grid(/* int row, int col */ Coord pos);
+    void highlighter(set<Coord>& moves);
+    void unhighlighter(set<Coord>& moves);
     std::string object_name_generator(Coord pos);
+    bool is_black_grid(Coord pos);
+
     Ui::MainWindow *ui;
     QWidget* central_;
     QGridLayout* layout_;

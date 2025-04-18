@@ -20,6 +20,7 @@ set<Coord> King::get_allowed_moves(const ChessBoard &board) const
     for (auto dir : directions){
         is_step_valid(board, dir.first, dir.second, moves, start, color);
     }
+    return moves;
 }
 
 bool King::is_step_valid(const ChessBoard &board, int dr, int dc,

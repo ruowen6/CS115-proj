@@ -26,14 +26,54 @@ void MainWindow::on_restartButton_clicked()
 {
     chessgame_.start_game();
     std::cout << "new game start!!" << std::endl;
-    draw_gameboard();
     ui->statusLabel->setText("White’s turn");
     selected_coord_ = NULL_COORD;
+    tile_buttons_.clear();
+    draw_gameboard();
+}
+
+void MainWindow::piece_clicked(Coord clicked)
+{
+    ChessBoard curr_board = chessgame_.get_board();
+    auto curr_piece = curr_board.get_piece_at(clicked);
+
+    if(selected_coord_ == NULL_COORD && curr_piece
+            && curr_piece->get_color() == chessgame_.get_current_turn()){
+        selected_coord_ = clicked;
+        auto curr_piece_button = tile_buttons_.at(clicked);
+        curr_piece_button->setStyleSheet("background-color: red;");
+        set<Coord> moves = curr_piece->get_allowed_moves(curr_board);
+        highlighter(moves);
+        return;
+    }
+    // selected_coord_ now is the source piece, clicked is the target pos
+    if(selected_coord_ != NULL_COORD && selected_coord_ != clicked){
+        auto source_piece = curr_board.get_piece_at(selected_coord_);
+        if(chessgame_.make_move(source_piece, clicked)){
+            draw_gameboard();
+        }
+        selected_coord_ = NULL_COORD;
+        return;
+    }
+    if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
+        // cancel the selecting, still this turn
+        selected_coord_ = NULL_COORD;
+        auto curr_piece_button = tile_buttons_.at(clicked);
+        if(is_black_grid(clicked)){
+            curr_piece_button->setStyleSheet("background-color: black;");
+        }
+        else{
+            curr_piece_button->setStyleSheet("background-color: white;");
+        }
+
+    }
 }
 
 void MainWindow::draw_gameboard()
 {
     // clear the gameboard
+    tile_buttons_.clear();
+
     QLayoutItem* item;
     while ((item = ui->boardLayout->takeAt(0)) != nullptr) {
         delete item->widget();
@@ -62,11 +102,6 @@ void MainWindow::draw_grid(Coord pos)
 
 
     std::string object_name = object_name_generator(pos);
-    bool is_black_grid = false;
-
-    if((pos.row + pos.col) % 2 == 0){
-        is_black_grid = true;
-    }
 
     // make the filename
     icon_path = PREFIX + object_name + SUFFIX;
@@ -78,7 +113,7 @@ void MainWindow::draw_grid(Coord pos)
     piece->setIcon(icon);
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
     //piece->setStyleSheet("background-color: red;");
-    if(is_black_grid){
+    if(is_black_grid(pos)){
         piece->setStyleSheet("background-color: grey;");
     }
     else{
@@ -86,6 +121,21 @@ void MainWindow::draw_grid(Coord pos)
     }
     ui->boardLayout->addWidget(piece, pos.row, pos.col);
     tile_buttons_.insert({pos, piece});
+    connect(piece, &QPushButton::clicked, this, [this, pos](){piece_clicked(pos);});
+}
+
+void MainWindow::highlighter(set<Coord> &moves)
+{
+    for(auto p:moves){
+        auto button = tile_buttons_.at(p);
+        button->setStyleSheet("background-color: yellow;");
+    }
+}
+// TODO
+// how about we make a new method: draw_original button color? this is a frequent operation
+void MainWindow::unhighlighter(set<Coord> &moves)
+{
+
 }
 
 string MainWindow::object_name_generator(Coord pos)
@@ -100,7 +150,7 @@ string MainWindow::object_name_generator(Coord pos)
     std::string object_name;
     // bool is_black_grid = false;
 
-    if((pos.row + pos.col) % 2 == 0){
+    if(is_black_grid(pos)){
         piece_pos_color = "bl";
         // is_black_grid = true;
     }
@@ -119,5 +169,13 @@ string MainWindow::object_name_generator(Coord pos)
         object_name = piece_color + "-" + piece_type + "-on-" + piece_pos_color;
     }
     return object_name;
+}
+
+bool MainWindow::is_black_grid(Coord pos)
+{
+    if((pos.row + pos.col) % 2 == 0){
+        return true;
+    }
+    return false;
 }
 
