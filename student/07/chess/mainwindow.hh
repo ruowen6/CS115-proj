@@ -22,12 +22,14 @@ private slots:
     void on_restartButton_clicked();
     void piece_clicked(Coord clicked);
     void draw_gameboard();
+    void update_status_text();
 
 
 private:
     void draw_grid(/* int row, int col */ Coord pos);
     void highlighter(set<Coord>& moves);
     void unhighlighter(set<Coord>& moves);
+    void draw_original(Coord pos);
     std::string object_name_generator(Coord pos);
     bool is_black_grid(Coord pos);
 
@@ -37,6 +39,7 @@ private:
 
     Chess chessgame_;
     std::map<Coord, QPushButton*> tile_buttons_;
+    set<Coord> moves_;
     Coord selected_coord_ = NULL_COORD;
 
 

@@ -29,11 +29,16 @@ void MainWindow::on_restartButton_clicked()
     ui->statusLabel->setText("White’s turn");
     selected_coord_ = NULL_COORD;
     tile_buttons_.clear();
+    moves_.clear();
     draw_gameboard();
 }
 
 void MainWindow::piece_clicked(Coord clicked)
 {
+    if(chessgame_.get_game_state() != IN_PROGRESS){
+        return;
+    }
+    ui->statusLabel->setText("Re-click to cancel...");
     ChessBoard curr_board = chessgame_.get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
@@ -42,30 +47,28 @@ void MainWindow::piece_clicked(Coord clicked)
         selected_coord_ = clicked;
         auto curr_piece_button = tile_buttons_.at(clicked);
         curr_piece_button->setStyleSheet("background-color: red;");
-        set<Coord> moves = curr_piece->get_allowed_moves(curr_board);
-        highlighter(moves);
+        moves_ = curr_piece->get_allowed_moves(curr_board);
+        highlighter(moves_);
         return;
     }
     // selected_coord_ now is the source piece, clicked is the target pos
-    if(selected_coord_ != NULL_COORD && selected_coord_ != clicked){
+    if(selected_coord_ != NULL_COORD && selected_coord_ != clicked
+            && (moves_.find(clicked) != moves_.end())){
         auto source_piece = curr_board.get_piece_at(selected_coord_);
         if(chessgame_.make_move(source_piece, clicked)){
             draw_gameboard();
         }
         selected_coord_ = NULL_COORD;
+        moves_.clear();
         return;
     }
     if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
         // cancel the selecting, still this turn
+        draw_original(clicked);
+        if(!moves_.empty()){unhighlighter(moves_);}
         selected_coord_ = NULL_COORD;
-        auto curr_piece_button = tile_buttons_.at(clicked);
-        if(is_black_grid(clicked)){
-            curr_piece_button->setStyleSheet("background-color: black;");
-        }
-        else{
-            curr_piece_button->setStyleSheet("background-color: white;");
-        }
-
+        moves_.clear();
+        update_status_text();
     }
 }
 
@@ -79,7 +82,7 @@ void MainWindow::draw_gameboard()
         delete item->widget();
         delete item;
     }
-
+    update_status_text();
     ChessBoard current_board = chessgame_.get_board();
     for(int i = 0; i < BOARD_SIZE; i++){
         for(int j = 0; j < BOARD_SIZE; j++){
@@ -89,6 +92,22 @@ void MainWindow::draw_gameboard()
     }
 }
 
+void MainWindow::update_status_text()
+{
+    switch (chessgame_.get_game_state()) {
+    case IN_PROGRESS:
+        ui->statusLabel->setText(chessgame_.get_current_turn() == WHITE ? "White’s turn" : "Black’s turn");
+        break;
+    case WHITE_WIN:
+        ui->statusLabel->setText("White wins!");
+        break;
+    case BLACK_WIN:
+        ui->statusLabel->setText("Black wins!");
+        break;
+    }
+}
+
+// helpers
 void MainWindow::draw_grid(Coord pos)
 {
     // Coord current_pos = {row, col};
@@ -99,7 +118,6 @@ void MainWindow::draw_grid(Coord pos)
     const std::string SUFFIX(".png");
 
     std::string icon_path;
-
 
     std::string object_name = object_name_generator(pos);
 
@@ -113,15 +131,10 @@ void MainWindow::draw_grid(Coord pos)
     piece->setIcon(icon);
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
     //piece->setStyleSheet("background-color: red;");
-    if(is_black_grid(pos)){
-        piece->setStyleSheet("background-color: grey;");
-    }
-    else{
-        piece->setStyleSheet("background-color: white;");
-    }
     ui->boardLayout->addWidget(piece, pos.row, pos.col);
     tile_buttons_.insert({pos, piece});
     connect(piece, &QPushButton::clicked, this, [this, pos](){piece_clicked(pos);});
+    draw_original(pos);
 }
 
 void MainWindow::highlighter(set<Coord> &moves)
@@ -135,7 +148,20 @@ void MainWindow::highlighter(set<Coord> &moves)
 // how about we make a new method: draw_original button color? this is a frequent operation
 void MainWindow::unhighlighter(set<Coord> &moves)
 {
+    for(auto p:moves){
+        draw_original(p);
+    }
+}
 
+void MainWindow::draw_original(Coord pos)
+{
+    auto piece = tile_buttons_.at(pos);
+    if(is_black_grid(pos)){
+        piece->setStyleSheet("background-color: grey;");
+    }
+    else{
+        piece->setStyleSheet("background-color: white;");
+    }
 }
 
 string MainWindow::object_name_generator(Coord pos)
