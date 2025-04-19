@@ -27,9 +27,10 @@ private slots:
 
 private:
     void draw_grid(/* int row, int col */ Coord pos);
-    void highlighter(set<Coord>& moves);
-    void unhighlighter(set<Coord>& moves);
-    void draw_original(Coord pos);
+    void group_highlighter(set<Coord>& moves);
+    void group_unhighlighter(set<Coord>& moves);
+    void draw_original_grid_color(Coord pos);
+    void single_highlighter(Coord pos, string button_color);
     std::string object_name_generator(Coord pos);
     void game_cache_refresh();
     bool is_black_grid(Coord pos);

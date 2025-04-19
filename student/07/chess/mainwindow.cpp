@@ -1,6 +1,5 @@
 #include "mainwindow.hh"
 #include "ui_mainwindow.h"
-#include <iostream>
 
 const int ICON_SIZE = 50;
 
@@ -21,7 +20,7 @@ MainWindow::~MainWindow()
 void MainWindow::on_restartButton_clicked()
 {
     chessgame_.start_game();
-    std::cout << "new game start!!" << std::endl;
+    ui->operationLabel->setText("New game start!");
     game_cache_refresh();
     tile_buttons_.clear();
     draw_gameboard();
@@ -29,6 +28,7 @@ void MainWindow::on_restartButton_clicked()
 
 void MainWindow::piece_clicked(Coord clicked)
 {
+    // do nothing when game ends
     if(chessgame_.get_game_state() != IN_PROGRESS){
         return;
     }
@@ -36,21 +36,24 @@ void MainWindow::piece_clicked(Coord clicked)
     ChessBoard curr_board = chessgame_.get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
-    // if it's the first selected button, and the button is a piece
+    // if it's the first selected button, and the button is a piece, ...
     if(selected_coord_ == NULL_COORD && curr_piece
-            // and it's the correct color
+            // ...and it's the correct color
             && curr_piece->get_color() == chessgame_.get_current_turn()){
-        std::string message = "Selecting: " + curr_piece->get_name() + "; Re-click to cancel...";
+        std::string message = "Selecting: " + curr_piece->get_name()
+                + "; Re-click to cancel...";
         ui->operationLabel->setText(QString::fromStdString(message));
+        // highlight the selecting piece
         selected_coord_ = clicked;
-        auto curr_piece_button = tile_buttons_.at(clicked);
-        curr_piece_button->setStyleSheet("background-color: red;");
+        single_highlighter(clicked, "red");
+        // get the available target pos and highlight them
         moves_ = curr_piece->get_allowed_moves(curr_board);
-        highlighter(moves_);
+        group_highlighter(moves_);
         return;
     }
-    // selected_coord_ now is the source piece, clicked is the target pos
+    // selected_coord_ now is the source piece,
     if(selected_coord_ != NULL_COORD && selected_coord_ != clicked
+            // clicked is the available target pos
             && (moves_.find(clicked) != moves_.end())){
         auto source_piece = curr_board.get_piece_at(selected_coord_);
         // if make a success move
@@ -59,12 +62,15 @@ void MainWindow::piece_clicked(Coord clicked)
         }
         game_cache_refresh();
         ui->operationLabel->setText("...");
+        if(chessgame_.get_game_state() != IN_PROGRESS){
+            ui->operationLabel->setText("Game ends. Restart?");
+        }
         return;
     }
+    // cancel the selecting, thus still the same turn
     if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
-        // cancel the selecting, still the same turn
-        draw_original(clicked);
-        if(!moves_.empty()){unhighlighter(moves_);}
+        draw_original_grid_color(clicked);
+        if(!moves_.empty()){group_unhighlighter(moves_);}
         game_cache_refresh();
         update_status_text();
         ui->operationLabel->setText("...");
@@ -75,12 +81,12 @@ void MainWindow::draw_gameboard()
 {
     // clear the gameboard
     tile_buttons_.clear();
-
     QLayoutItem* item;
     while ((item = ui->boardLayout->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
+
     update_status_text();
     ChessBoard current_board = chessgame_.get_board();
     for(int i = 0; i < BOARD_SIZE; i++){
@@ -133,29 +139,27 @@ void MainWindow::draw_grid(Coord pos)
     piece->setFixedSize(ICON_SIZE, ICON_SIZE);
     piece->setIcon(icon);
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
-    //piece->setStyleSheet("background-color: red;");
     ui->boardLayout->addWidget(piece, pos.row, pos.col);
     tile_buttons_.insert({pos, piece});
     connect(piece, &QPushButton::clicked, this, [this, pos](){piece_clicked(pos);});
-    draw_original(pos);
+    draw_original_grid_color(pos);
 }
 
-void MainWindow::highlighter(set<Coord> &moves)
+void MainWindow::group_highlighter(set<Coord> &moves)
 {
     for(auto p:moves){
-        auto button = tile_buttons_.at(p);
-        button->setStyleSheet("background-color: yellow;");
+        single_highlighter(p, "yellow");
     }
 }
 
-void MainWindow::unhighlighter(set<Coord> &moves)
+void MainWindow::group_unhighlighter(set<Coord> &moves)
 {
     for(auto p:moves){
-        draw_original(p);
+        draw_original_grid_color(p);
     }
 }
 
-void MainWindow::draw_original(Coord pos)
+void MainWindow::draw_original_grid_color(Coord pos)
 {
     auto piece = tile_buttons_.at(pos);
     if(is_black_grid(pos)){
@@ -164,6 +168,14 @@ void MainWindow::draw_original(Coord pos)
     else{
         piece->setStyleSheet("background-color: white;");
     }
+}
+
+void MainWindow::single_highlighter(Coord pos, string button_color)
+{
+    string style_set;
+    style_set = "background-color: " + button_color + ";";
+    auto button = tile_buttons_.at(pos);
+    button->setStyleSheet(QString::fromStdString(style_set));
 }
 
 string MainWindow::object_name_generator(Coord pos)
@@ -206,4 +218,3 @@ bool MainWindow::is_black_grid(Coord pos)
     }
     return false;
 }
-
