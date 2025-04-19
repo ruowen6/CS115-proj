@@ -1,7 +1,6 @@
 #include "mainwindow.hh"
 #include "ui_mainwindow.h"
 #include <iostream>
-#include <QTimer>
 
 const int ICON_SIZE = 50;
 
@@ -10,11 +9,8 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    // chessgame_ = Chess();
-    // connect(ui->restartButton, &QPushButton::clicked, this, &MainWindow::on_restartButton_clicked);
     chessgame_.start_game();
     draw_gameboard();
-
 }
 
 MainWindow::~MainWindow()
@@ -26,10 +22,8 @@ void MainWindow::on_restartButton_clicked()
 {
     chessgame_.start_game();
     std::cout << "new game start!!" << std::endl;
-    ui->statusLabel->setText("White’s turn");
-    selected_coord_ = NULL_COORD;
+    game_cache_refresh();
     tile_buttons_.clear();
-    moves_.clear();
     draw_gameboard();
 }
 
@@ -42,7 +36,9 @@ void MainWindow::piece_clicked(Coord clicked)
     ChessBoard curr_board = chessgame_.get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
+    // if it's the first selected button, and the button is a piece
     if(selected_coord_ == NULL_COORD && curr_piece
+            // and it's the correct color
             && curr_piece->get_color() == chessgame_.get_current_turn()){
         std::string message = "Selecting: " + curr_piece->get_name() + "; Re-click to cancel...";
         ui->operationLabel->setText(QString::fromStdString(message));
@@ -57,20 +53,19 @@ void MainWindow::piece_clicked(Coord clicked)
     if(selected_coord_ != NULL_COORD && selected_coord_ != clicked
             && (moves_.find(clicked) != moves_.end())){
         auto source_piece = curr_board.get_piece_at(selected_coord_);
+        // if make a success move
         if(chessgame_.make_move(source_piece, clicked)){
             draw_gameboard();
         }
-        selected_coord_ = NULL_COORD;
-        moves_.clear();
+        game_cache_refresh();
         ui->operationLabel->setText("...");
         return;
     }
     if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
-        // cancel the selecting, still this turn
+        // cancel the selecting, still the same turn
         draw_original(clicked);
         if(!moves_.empty()){unhighlighter(moves_);}
-        selected_coord_ = NULL_COORD;
-        moves_.clear();
+        game_cache_refresh();
         update_status_text();
         ui->operationLabel->setText("...");
     }
@@ -152,8 +147,7 @@ void MainWindow::highlighter(set<Coord> &moves)
         button->setStyleSheet("background-color: yellow;");
     }
 }
-// TODO
-// how about we make a new method: draw_original button color? this is a frequent operation
+
 void MainWindow::unhighlighter(set<Coord> &moves)
 {
     for(auto p:moves){
@@ -182,20 +176,14 @@ string MainWindow::object_name_generator(Coord pos)
     std::string piece_pos_color;
 
     std::string object_name;
-    // bool is_black_grid = false;
 
-    if(is_black_grid(pos)){
-        piece_pos_color = "bl";
-        // is_black_grid = true;
-    }
+    if(is_black_grid(pos)){piece_pos_color = "bl";}
     else{piece_pos_color = "wt";}
-    // make the filename
-    if(current_piece == nullptr){
-        // empty pos
+
+    if(current_piece == nullptr){// empty pos
         object_name = "empty-" + piece_pos_color;
     }
     else{
-        //std::string piece_color;
         if(current_piece->get_color() == ChessColor::BLACK){
             piece_color = "bl";
         }else{piece_color = "wt";}
@@ -203,6 +191,12 @@ string MainWindow::object_name_generator(Coord pos)
         object_name = piece_color + "-" + piece_type + "-on-" + piece_pos_color;
     }
     return object_name;
+}
+
+void MainWindow::game_cache_refresh()
+{
+    selected_coord_ = NULL_COORD;
+    moves_.clear();
 }
 
 bool MainWindow::is_black_grid(Coord pos)

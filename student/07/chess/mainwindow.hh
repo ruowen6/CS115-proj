@@ -31,6 +31,7 @@ private:
     void unhighlighter(set<Coord>& moves);
     void draw_original(Coord pos);
     std::string object_name_generator(Coord pos);
+    void game_cache_refresh();
     bool is_black_grid(Coord pos);
 
     Ui::MainWindow *ui;
