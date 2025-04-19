@@ -36,10 +36,15 @@ void MainWindow::piece_clicked(Coord clicked)
     ChessBoard curr_board = chessgame_.get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
-    // if it's the first selected button, and the button is a piece, ...
-    if(selected_coord_ == NULL_COORD && curr_piece
-            // ...and it's the correct color
-            && curr_piece->get_color() == chessgame_.get_current_turn()){
+    // empty piece or wrong color AS A STARTER is invalid
+    if(selected_coord_ == NULL_COORD
+            && (!curr_piece
+                || curr_piece->get_color() != chessgame_.get_current_turn())){
+        return;
+    }
+
+    // if it's the first selected button (as a source piece)
+    if(selected_coord_ == NULL_COORD){
         std::string message = "Selecting: " + curr_piece->get_name()
                 + "; Re-click to cancel...";
         ui->operationLabel->setText(QString::fromStdString(message));
@@ -67,14 +72,13 @@ void MainWindow::piece_clicked(Coord clicked)
         }
         return;
     }
+    // cancel selection operation: reclick or click the unavailable pos
     // cancel the selecting, thus still the same turn
-    if(selected_coord_ != NULL_COORD && selected_coord_ == clicked){
-        draw_original_grid_color(clicked);
-        if(!moves_.empty()){group_unhighlighter(moves_);}
-        game_cache_refresh();
-        update_status_text();
-        ui->operationLabel->setText("...");
-    }
+    draw_original_grid_color(selected_coord_);
+    if(!moves_.empty()){group_unhighlighter(moves_);}
+    game_cache_refresh();
+    update_status_text();
+    ui->operationLabel->setText("Canceled.");
 }
 
 void MainWindow::draw_gameboard()
