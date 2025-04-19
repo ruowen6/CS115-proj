@@ -45,8 +45,7 @@ void MainWindow::piece_clicked(Coord clicked)
 
     // if it's the first selected button (as a source piece)
     if(selected_coord_ == NULL_COORD){
-        std::string message = "Selecting: " + curr_piece->get_name()
-                + "; Re-click to cancel...";
+        std::string message = "Selecting: " + curr_piece->get_name();
         ui->operationLabel->setText(QString::fromStdString(message));
         // highlight the selecting piece
         selected_coord_ = clicked;
