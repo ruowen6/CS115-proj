@@ -115,11 +115,13 @@ void MainWindow::update_status_text()
         break;
     case WHITE_WIN:
         ui->statusLabel->setText("White wins!");
-        ui->statusLabel->setStyleSheet("background-color: plum");
+        ui->statusLabel->setStyleSheet("color: darkviolet;"
+                                "background-color: honeydew");
         break;
     case BLACK_WIN:
         ui->statusLabel->setText("Black wins!");
-        ui->statusLabel->setStyleSheet("background-color: plum");
+        ui->statusLabel->setStyleSheet("color: darkviolet;"
+                                "background-color: honeydew");
         break;
     }
 }
