@@ -91,11 +91,9 @@ void MainWindow::draw_gameboard()
     }
 
     update_status_text();
-    ChessBoard current_board = chessgame_.get_board();
     for(int i = 0; i < BOARD_SIZE; i++){
         for(int j = 0; j < BOARD_SIZE; j++){
-            Coord current = {i, j};
-            draw_grid(current);
+            draw_grid({i, j});
         }
     }
 }
@@ -122,19 +120,15 @@ void MainWindow::update_status_text()
 // helpers
 void MainWindow::draw_grid(Coord pos)
 {
-    // Coord current_pos = {row, col};
-    ChessBoard current_board = chessgame_.get_board();
-    auto current_piece = current_board.get_piece_at(pos);
-
+    // make the filename
+    std::string icon_path;
+    std::string object_name = object_name_generator(pos);
+    /*
     const std::string PREFIX(":pieces/");
     const std::string SUFFIX(".png");
-
-    std::string icon_path;
-
-    std::string object_name = object_name_generator(pos);
-
-    // make the filename
     icon_path = PREFIX + object_name + SUFFIX;
+    */
+    icon_path = ":pieces/" + object_name + ".png";
 
     QPixmap icon(QString::fromStdString(icon_path));
     icon = icon.scaled(ICON_SIZE, ICON_SIZE);
@@ -144,11 +138,13 @@ void MainWindow::draw_grid(Coord pos)
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
     ui->boardLayout->addWidget(piece, pos.row, pos.col);
     tile_buttons_.insert({pos, piece});
-    connect(piece, &QPushButton::clicked, this, [this, pos](){piece_clicked(pos);});
+    connect(piece, &QPushButton::clicked, this, [this, pos](){
+        piece_clicked(pos);
+    });
     draw_original_grid_color(pos);
 }
 
-void MainWindow::group_highlighter(set<Coord> &moves)
+void MainWindow::group_highlighter(set<Coord>& moves)
 {
     ChessBoard curr_board = chessgame_.get_board();
     for(auto p:moves){
@@ -163,7 +159,7 @@ void MainWindow::group_highlighter(set<Coord> &moves)
     }
 }
 
-void MainWindow::group_unhighlighter(set<Coord> &moves)
+void MainWindow::group_unhighlighter(set<Coord>& moves)
 {
     for(auto p:moves){
         draw_original_grid_color(p);

@@ -36,8 +36,6 @@ private:
     bool is_black_grid(Coord pos);
 
     Ui::MainWindow *ui;
-    QWidget* central_;
-    QGridLayout* layout_;
 
     Chess chessgame_;
     std::map<Coord, QPushButton*> tile_buttons_;
