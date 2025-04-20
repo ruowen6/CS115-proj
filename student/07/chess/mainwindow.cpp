@@ -175,10 +175,9 @@ void MainWindow::draw_original_grid_color(Coord pos)
     auto piece = tile_buttons_.at(pos);
     if(is_black_grid(pos)){
         piece->setStyleSheet("background-color: grey;");
+        return;
     }
-    else{
-        piece->setStyleSheet("background-color: white;");
-    }
+    piece->setStyleSheet("background-color: white;");
 }
 
 void MainWindow::single_highlighter(Coord pos, string button_color)

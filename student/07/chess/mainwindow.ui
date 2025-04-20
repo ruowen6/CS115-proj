@@ -40,7 +40,7 @@
      <string>Restart</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="closeButton">
+   <widget class="QPushButton" name="quitButton">
     <property name="geometry">
      <rect>
       <x>270</x>
@@ -50,7 +50,7 @@
      </rect>
     </property>
     <property name="text">
-     <string>Close</string>
+     <string>Quit</string>
     </property>
    </widget>
    <widget class="QWidget" name="gridLayoutWidget">
@@ -93,7 +93,7 @@
  <resources/>
  <connections>
   <connection>
-   <sender>closeButton</sender>
+   <sender>quitButton</sender>
    <signal>clicked()</signal>
    <receiver>MainWindow</receiver>
    <slot>close()</slot>
