@@ -77,7 +77,7 @@ void MainWindow::piece_clicked(Coord clicked)
     if(!moves_.empty()){group_unhighlighter(moves_);}
     game_cache_refresh();
     update_status_text();
-    ui->operationLabel->setText("Canceled.");
+    ui->operationLabel->setText("Cancelled.");
 }
 
 void MainWindow::draw_gameboard()
@@ -150,8 +150,16 @@ void MainWindow::draw_grid(Coord pos)
 
 void MainWindow::group_highlighter(set<Coord> &moves)
 {
+    ChessBoard curr_board = chessgame_.get_board();
     for(auto p:moves){
-        single_highlighter(p, "yellow");
+        // if it's enemy's piece, highlight as green
+        auto curr_piece = curr_board.get_piece_at(p);
+        if(curr_piece != nullptr
+                && curr_piece->get_color() != chessgame_.get_current_turn()){
+            single_highlighter(p, "lime");
+            continue;
+        }
+        single_highlighter(p, "gold");
     }
 }
 
