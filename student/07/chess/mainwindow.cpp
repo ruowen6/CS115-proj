@@ -24,6 +24,9 @@ void MainWindow::on_restartButton_clicked()
     game_cache_refresh();
     tile_buttons_.clear();
     draw_gameboard();
+
+    ui->statusLabel->setStyleSheet("");
+    ui->restartButton->setStyleSheet("");
 }
 
 void MainWindow::piece_clicked(Coord clicked)
@@ -42,7 +45,6 @@ void MainWindow::piece_clicked(Coord clicked)
                 || curr_piece->get_color() != chessgame_.get_current_turn())){
         return;
     }
-
     // if it's the first selected button (as a source piece)
     if(selected_coord_ == NULL_COORD){
         std::string message = "Selecting: " + curr_piece->get_name();
@@ -55,7 +57,8 @@ void MainWindow::piece_clicked(Coord clicked)
         group_highlighter(moves_);
         return;
     }
-    // selected_coord_ now is the source piece,
+    // selected_coord_ not empty => have selected button
+    // => choosing the target button
     if(selected_coord_ != NULL_COORD && selected_coord_ != clicked
             // clicked is the available target pos
             && (moves_.find(clicked) != moves_.end())){
@@ -68,6 +71,8 @@ void MainWindow::piece_clicked(Coord clicked)
         ui->operationLabel->setText("...");
         if(chessgame_.get_game_state() != IN_PROGRESS){
             ui->operationLabel->setText("Game ends. Restart?");
+            // highlight the restart button as a sign
+            ui->restartButton->setStyleSheet("background-color: papayawhip");
         }
         return;
     }
@@ -110,9 +115,11 @@ void MainWindow::update_status_text()
         break;
     case WHITE_WIN:
         ui->statusLabel->setText("White wins!");
+        ui->statusLabel->setStyleSheet("background-color: plum");
         break;
     case BLACK_WIN:
         ui->statusLabel->setText("Black wins!");
+        ui->statusLabel->setStyleSheet("background-color: plum");
         break;
     }
 }
@@ -148,7 +155,7 @@ void MainWindow::group_highlighter(set<Coord>& moves)
 {
     ChessBoard curr_board = chessgame_.get_board();
     for(auto p:moves){
-        // if it's enemy's piece, highlight as green
+        // if it's enemy's piece, highlight as green (lime)
         auto curr_piece = curr_board.get_piece_at(p);
         if(curr_piece != nullptr
                 && curr_piece->get_color() != chessgame_.get_current_turn()){
@@ -176,15 +183,15 @@ void MainWindow::draw_original_grid_color(Coord pos)
     piece->setStyleSheet("background-color: white;");
 }
 
-void MainWindow::single_highlighter(Coord pos, string button_color)
+void MainWindow::single_highlighter(Coord pos, std::string button_color)
 {
-    string style_set;
+    std::string style_set;
     style_set = "background-color: " + button_color + ";";
     auto button = tile_buttons_.at(pos);
     button->setStyleSheet(QString::fromStdString(style_set));
 }
 
-string MainWindow::object_name_generator(Coord pos)
+std::string MainWindow::object_name_generator(Coord pos)
 {
     ChessBoard current_board = chessgame_.get_board();
     auto current_piece = current_board.get_piece_at(pos);
