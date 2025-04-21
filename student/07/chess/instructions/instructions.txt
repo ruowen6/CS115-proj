@@ -1,0 +1,44 @@
+This is the instructions for COMP.CS.115 Project 2 - Chess, written by Ruowen Liu.
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+
+==== Overview
+This is a simplified two-player chess game implemented using Qt.
+It features a GUI with interactive chess logic.
+Players take turns, 
+and the game immediately ends when one player's king is captured.
+
+==== How to run this program
+Environment: Linux
+[Way 1]
+Double click to run the executable file "chess" in this folder.
+[Way 2]
+STEP 1: Use QtCreator to open this project.
+STEP 2: Build and run (ctrl + r).
+
+==== Functionalities
+[✓] Implemented the classes: Bishop, Rook, Queen, and King.
+[✓] Implemented the GUI:
+    - 8x8 chessboard with clickable cells
+    - Piece highlighting and move/capture visualization
+    - Turn-based interaction
+    - "Restart" and "Quit" buttons
+    - Info text showing game status
+    - All images and layout are handled using Qt Designer and code
+
+==== Game rules
+The game starts with White's turn. Click on your own piece to select it.
+The allowed moves for the selected piece will be highlighted.
+Click a highlighted square to move the piece.
+You can capture an enemy piece, which is highlighted as green, by moving onto its square.
+The game is won by capturing the opponent's king.
+
+(* There is no check, checkmate, draw, castling, or promotion.)
+
+====
+Thank you very much for your time and effort in evaluating this project!
+I really appreciate your feedback.
+

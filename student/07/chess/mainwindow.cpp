@@ -72,7 +72,8 @@ void MainWindow::piece_clicked(Coord clicked)
         if(chessgame_.get_game_state() != IN_PROGRESS){
             ui->operationLabel->setText("Game ends. Restart?");
             // highlight the restart button as a sign
-            ui->restartButton->setStyleSheet("background-color: papayawhip");
+            ui->restartButton->setStyleSheet("background-color: papayawhip;"
+                                                "font-weight: bold;");
         }
         return;
     }
@@ -96,6 +97,7 @@ void MainWindow::draw_gameboard()
     }
 
     update_status_text();
+    // draw the 8*8 buttons
     for(int i = 0; i < BOARD_SIZE; i++){
         for(int j = 0; j < BOARD_SIZE; j++){
             draw_grid({i, j});
@@ -116,17 +118,19 @@ void MainWindow::update_status_text()
     case WHITE_WIN:
         ui->statusLabel->setText("White wins!");
         ui->statusLabel->setStyleSheet("color: darkviolet;"
-                                "background-color: honeydew");
+                                "background-color: honeydew;"
+                                "font-weight: bold;");
         break;
     case BLACK_WIN:
         ui->statusLabel->setText("Black wins!");
         ui->statusLabel->setStyleSheet("color: darkviolet;"
-                                "background-color: honeydew");
+                                "background-color: honeydew;"
+                                "font-weight: bold;");
         break;
     }
 }
 
-// helpers
+// helper functions
 void MainWindow::draw_grid(Coord pos)
 {
     // make the filename
@@ -153,6 +157,16 @@ void MainWindow::draw_grid(Coord pos)
     draw_original_grid_color(pos);
 }
 
+void MainWindow::draw_original_grid_color(Coord pos)
+{
+    auto piece = tile_buttons_.at(pos);
+    if(is_black_grid(pos)){
+        piece->setStyleSheet("background-color: grey;");
+        return;
+    }
+    piece->setStyleSheet("background-color: white;");
+}
+
 void MainWindow::group_highlighter(set<Coord>& moves)
 {
     ChessBoard curr_board = chessgame_.get_board();
@@ -173,16 +187,6 @@ void MainWindow::group_unhighlighter(set<Coord>& moves)
     for(auto p:moves){
         draw_original_grid_color(p);
     }
-}
-
-void MainWindow::draw_original_grid_color(Coord pos)
-{
-    auto piece = tile_buttons_.at(pos);
-    if(is_black_grid(pos)){
-        piece->setStyleSheet("background-color: grey;");
-        return;
-    }
-    piece->setStyleSheet("background-color: white;");
 }
 
 void MainWindow::single_highlighter(Coord pos, std::string button_color)
@@ -215,7 +219,8 @@ std::string MainWindow::object_name_generator(Coord pos)
             piece_color = "bl";
         }else{piece_color = "wt";}
         piece_type = current_piece->get_name();
-        object_name = piece_color + "-" + piece_type + "-on-" + piece_pos_color;
+        object_name = piece_color + "-" + piece_type
+                + "-on-" + piece_pos_color;
     }
     return object_name;
 }

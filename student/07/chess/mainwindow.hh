@@ -21,15 +21,15 @@ public:
 private slots:
     void on_restartButton_clicked();
     void piece_clicked(Coord clicked);
+
+private:
     void draw_gameboard();
     void update_status_text();
 
-
-private:
     void draw_grid(/* int row, int col */ Coord pos);
+    void draw_original_grid_color(Coord pos);
     void group_highlighter(set<Coord>& moves);
     void group_unhighlighter(set<Coord>& moves);
-    void draw_original_grid_color(Coord pos);
     void single_highlighter(Coord pos, string button_color);
     std::string object_name_generator(Coord pos);
     void game_cache_refresh();
