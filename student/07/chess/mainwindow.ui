@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>433</width>
+    <width>452</width>
     <height>610</height>
    </rect>
   </property>
@@ -14,40 +14,55 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QLabel" name="statusLabel">
+   <widget class="QLabel" name="status_label">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>10</y>
-      <width>81</width>
-      <height>20</height>
+      <x>20</x>
+      <y>20</y>
+      <width>131</width>
+      <height>31</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>15</pointsize>
+     </font>
     </property>
     <property name="text">
      <string>Chess Game!</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="restartButton">
+   <widget class="QPushButton" name="restart_button">
     <property name="geometry">
      <rect>
-      <x>40</x>
-      <y>510</y>
+      <x>50</x>
+      <y>520</y>
       <width>111</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+     </font>
     </property>
     <property name="text">
      <string>Restart</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="quitButton">
+   <widget class="QPushButton" name="quit_button">
     <property name="geometry">
      <rect>
-      <x>270</x>
-      <y>510</y>
+      <x>280</x>
+      <y>520</y>
       <width>111</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+     </font>
     </property>
     <property name="text">
      <string>Quit</string>
@@ -56,22 +71,31 @@
    <widget class="QWidget" name="gridLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>40</y>
+      <x>20</x>
+      <y>60</y>
       <width>411</width>
       <height>431</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="boardLayout"/>
+    <layout class="QGridLayout" name="chessboard_layout">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+    </layout>
    </widget>
-   <widget class="QLabel" name="operationLabel">
+   <widget class="QLabel" name="operation_label">
     <property name="geometry">
      <rect>
-      <x>160</x>
-      <y>10</y>
-      <width>261</width>
-      <height>20</height>
+      <x>190</x>
+      <y>20</y>
+      <width>241</width>
+      <height>31</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>15</pointsize>
+     </font>
     </property>
     <property name="text">
      <string>Chess Game!</string>
@@ -83,7 +107,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>433</width>
+     <width>452</width>
      <height>25</height>
     </rect>
    </property>
@@ -93,7 +117,7 @@
  <resources/>
  <connections>
   <connection>
-   <sender>quitButton</sender>
+   <sender>quit_button</sender>
    <signal>clicked()</signal>
    <receiver>MainWindow</receiver>
    <slot>close()</slot>

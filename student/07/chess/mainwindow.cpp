@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    chessgame_.start_game();
+    chessgame_->start_game();
     draw_gameboard();
 }
 
@@ -17,38 +17,38 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_restartButton_clicked()
+void MainWindow::on_restart_button_clicked()
 {
-    chessgame_.start_game();
-    ui->operationLabel->setText("New game start!");
+    chessgame_->start_game();
+    ui->operation_label->setText("New game start!");
     game_cache_refresh();
     tile_buttons_.clear();
     draw_gameboard();
 
-    ui->statusLabel->setStyleSheet("");
-    ui->restartButton->setStyleSheet("");
+    ui->status_label->setStyleSheet("");
+    ui->restart_button->setStyleSheet("");
 }
 
 void MainWindow::piece_clicked(Coord clicked)
 {
     // do nothing when game ends
-    if(chessgame_.get_game_state() != IN_PROGRESS){
+    if(chessgame_->get_game_state() != IN_PROGRESS){
         return;
     }
 
-    ChessBoard curr_board = chessgame_.get_board();
+    ChessBoard curr_board = chessgame_->get_board();
     auto curr_piece = curr_board.get_piece_at(clicked);
 
     // empty piece or wrong color AS A STARTER is invalid
     if(selected_coord_ == NULL_COORD
             && (!curr_piece
-                || curr_piece->get_color() != chessgame_.get_current_turn())){
+                || curr_piece->get_color() != chessgame_->get_current_turn())){
         return;
     }
     // if it's the first selected button (as a source piece)
     if(selected_coord_ == NULL_COORD){
         std::string message = "Selecting: " + curr_piece->get_name();
-        ui->operationLabel->setText(QString::fromStdString(message));
+        ui->operation_label->setText(QString::fromStdString(message));
         // highlight the selecting piece
         selected_coord_ = clicked;
         single_highlighter(clicked, "red");
@@ -64,15 +64,15 @@ void MainWindow::piece_clicked(Coord clicked)
             && (moves_.find(clicked) != moves_.end())){
         auto source_piece = curr_board.get_piece_at(selected_coord_);
         // if make a success move
-        if(chessgame_.make_move(source_piece, clicked)){
+        if(chessgame_->make_move(source_piece, clicked)){
             draw_gameboard();
         }
         game_cache_refresh();
-        ui->operationLabel->setText("...");
-        if(chessgame_.get_game_state() != IN_PROGRESS){
-            ui->operationLabel->setText("Game ends. Restart?");
+        ui->operation_label->setText("...");
+        if(chessgame_->get_game_state() != IN_PROGRESS){
+            ui->operation_label->setText("Game ends. Restart?");
             // highlight the restart button as a sign
-            ui->restartButton->setStyleSheet("background-color: papayawhip;"
+            ui->restart_button->setStyleSheet("background-color: papayawhip;"
                                                 "font-weight: bold;");
         }
         return;
@@ -83,7 +83,7 @@ void MainWindow::piece_clicked(Coord clicked)
     if(!moves_.empty()){group_unhighlighter(moves_);}
     game_cache_refresh();
     update_status_text();
-    ui->operationLabel->setText("Cancelled.");
+    ui->operation_label->setText("Cancelled.");
 }
 
 void MainWindow::draw_gameboard()
@@ -91,7 +91,7 @@ void MainWindow::draw_gameboard()
     // clear the gameboard
     tile_buttons_.clear();
     QLayoutItem* item;
-    while ((item = ui->boardLayout->takeAt(0)) != nullptr) {
+    while ((item = ui->chessboard_layout->takeAt(0)) != nullptr) {
         delete item->widget();
         delete item;
     }
@@ -108,22 +108,22 @@ void MainWindow::draw_gameboard()
 void MainWindow::update_status_text()
 {
     std::string turn_message = "Black’s turn";
-    switch (chessgame_.get_game_state()) {
+    switch (chessgame_->get_game_state()) {
     case IN_PROGRESS:
-        if(chessgame_.get_current_turn() == WHITE){
+        if(chessgame_->get_current_turn() == WHITE){
             turn_message = "White’s turn";
         }
-        ui->statusLabel->setText(QString::fromStdString(turn_message));
+        ui->status_label->setText(QString::fromStdString(turn_message));
         break;
     case WHITE_WIN:
-        ui->statusLabel->setText("White wins!");
-        ui->statusLabel->setStyleSheet("color: darkviolet;"
+        ui->status_label->setText("White wins!");
+        ui->status_label->setStyleSheet("color: darkviolet;"
                                 "background-color: honeydew;"
                                 "font-weight: bold;");
         break;
     case BLACK_WIN:
-        ui->statusLabel->setText("Black wins!");
-        ui->statusLabel->setStyleSheet("color: darkviolet;"
+        ui->status_label->setText("Black wins!");
+        ui->status_label->setStyleSheet("color: darkviolet;"
                                 "background-color: honeydew;"
                                 "font-weight: bold;");
         break;
@@ -149,7 +149,7 @@ void MainWindow::draw_grid(Coord pos)
     piece->setFixedSize(ICON_SIZE, ICON_SIZE);
     piece->setIcon(icon);
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
-    ui->boardLayout->addWidget(piece, pos.row, pos.col);
+    ui->chessboard_layout->addWidget(piece, pos.row, pos.col);
     tile_buttons_.insert({pos, piece});
     connect(piece, &QPushButton::clicked, this, [this, pos](){
         piece_clicked(pos);
@@ -169,12 +169,12 @@ void MainWindow::draw_original_grid_color(Coord pos)
 
 void MainWindow::group_highlighter(set<Coord>& moves)
 {
-    ChessBoard curr_board = chessgame_.get_board();
+    ChessBoard curr_board = chessgame_->get_board();
     for(auto p:moves){
         // if it's enemy's piece, highlight as green (lime)
         auto curr_piece = curr_board.get_piece_at(p);
         if(curr_piece != nullptr
-                && curr_piece->get_color() != chessgame_.get_current_turn()){
+                && curr_piece->get_color() != chessgame_->get_current_turn()){
             single_highlighter(p, "lime");
             continue;
         }
@@ -199,7 +199,7 @@ void MainWindow::single_highlighter(Coord pos, std::string button_color)
 
 std::string MainWindow::object_name_generator(Coord pos)
 {
-    ChessBoard current_board = chessgame_.get_board();
+    ChessBoard current_board = chessgame_->get_board();
     auto current_piece = current_board.get_piece_at(pos);
 
     std::string piece_color;
@@ -215,7 +215,7 @@ std::string MainWindow::object_name_generator(Coord pos)
         object_name = "empty-" + piece_pos_color;
     }
     else{
-        if(current_piece->get_color() == ChessColor::BLACK){
+        if(current_piece->get_color() == BLACK){
             piece_color = "bl";
         }else{piece_color = "wt";}
         piece_type = current_piece->get_name();
