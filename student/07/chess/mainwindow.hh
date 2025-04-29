@@ -3,7 +3,8 @@
  *
  * Desc:
  *   MainWindow handles all graphical user interface elements using Qt.
- * It draws the chessboard as an 8x8 grid of buttons, assigns icons to each square,
+ * It draws the chessboard as an 8x8 grid of buttons,
+ * assigns icons to each square,
  * and handles user interactions such as selecting and moving pieces.
  *
  * Program author

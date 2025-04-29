@@ -56,7 +56,8 @@ set<Coord> King::get_allowed_moves(const ChessBoard& board) const
  * True = valid, False is invalid.
  */
 bool King::is_step_valid(const ChessBoard& board, pair<int, int> dir,
-                      set<Coord>& moves, Coord start, ChessColor self_color) const
+                         set<Coord>& moves, Coord start,
+                         ChessColor self_color) const
 {
     Coord current = start;
     // the new position which is one square forward on the given direction

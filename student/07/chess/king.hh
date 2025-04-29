@@ -5,7 +5,8 @@
 
 /**
  * @brief The King class
- * The king moves one square in any direction, horizontally, vertically, or diagonally.
+ * The king moves one square in any direction,
+ * horizontally, vertically, or diagonally.
  */
 class King : public ChessPiece
 {
@@ -13,11 +14,13 @@ public:
     King(ChessColor col);
     virtual ~King() = default;
 
-    virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
+    virtual set<Coord> get_allowed_moves(ChessBoard const&
+                                         board) const override;
 
 private:
     bool is_step_valid(ChessBoard const& board, pair<int, int> dir,
-                     set<Coord>& moves, Coord start, ChessColor self_color) const;
+                       set<Coord>& moves, Coord start,
+                       ChessColor self_color) const;
 };
 
 #endif // KING_HH

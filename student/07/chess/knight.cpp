@@ -2,7 +2,7 @@
 
 Knight::Knight(ChessColor col): ChessPiece(col, KNIGHT, "knight") {}
 
-set<Coord> Knight::get_allowed_moves(const ChessBoard &board) const
+set<Coord> Knight::get_allowed_moves(const ChessBoard& board) const
 {
     set<Coord> moves;
     auto [row, col] = get_position();
@@ -26,9 +26,11 @@ set<Coord> Knight::get_allowed_moves(const ChessBoard &board) const
     return moves;
 }
 
-void Knight::check_move(const ChessBoard &board, const Coord &dest, set<Coord> &moves) const
+void Knight::check_move(const ChessBoard& board,
+                        const Coord& dest, set<Coord>& moves) const
 {
-    // Add the move, if the square is in bounds, it's empty or there is an enemy piece
+    // Add the move, if the square is in bounds,
+    // it's empty or there is an enemy piece
     if (board.coord_in_bounds(dest))
     {
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);

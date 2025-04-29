@@ -6,7 +6,8 @@
 /**
  * @brief The Bishop class
  * The bishop moves diagonally, through any number of unoccupied squares
- * until it meets an edge or another piece, which it can capture if it is an enemy piece.
+ * until it meets an edge or another piece, which it can capture
+ * if it is an enemy piece.
  */
 class Bishop : public ChessPiece
 {
@@ -14,11 +15,13 @@ public:
     Bishop(ChessColor col);
     virtual ~Bishop() = default;
 
-    virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
+    virtual set<Coord> get_allowed_moves(ChessBoard const&
+                                         board) const override;
 
 private:
     void check_slide(ChessBoard const& board, pair<int, int> dir,
-                     set<Coord>& moves, Coord start, ChessColor self_color) const;
+                     set<Coord>& moves, Coord start,
+                     ChessColor self_color) const;
 };
 
 #endif // BISHOP_HH

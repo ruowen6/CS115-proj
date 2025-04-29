@@ -16,6 +16,7 @@ and the game immediately ends when one player's king is captured.
 Environment: Linux
 [Way 1]
 Double click to run the executable file "chess" in this folder.
+(This chess file is the same as what will be built from the codes.)
 [Way 2]
 STEP 1: Use QtCreator to open this project.
 STEP 2: Build and run (ctrl + r).

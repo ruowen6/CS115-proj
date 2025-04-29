@@ -56,7 +56,8 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
  * @param self_color is the color of the selected piece.
  */
 void Queen::check_slide(const ChessBoard& board, pair<int, int> dir,
-                        set<Coord>& moves, Coord start, ChessColor self_color) const
+                        set<Coord>& moves, Coord start,
+                        ChessColor self_color) const
 {
     Coord current = start;
 
