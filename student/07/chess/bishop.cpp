@@ -20,6 +20,7 @@
 
 #include "bishop.hh"
 
+// constructor
 Bishop::Bishop(ChessColor col): ChessPiece(col, BISHOP, "bishop")
 {
 }
@@ -34,22 +35,34 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard& board) const
         {1, -1}, {-1, -1}, {1, 1}, {-1, 1}
       // upleft, downleft, upright, downright
     };
+    // for each direction, we check if the piece can continue to slide
     for (auto dir : directions)
     {
-        check_slide(board, dir.first, dir.second, moves, start, color);
+        check_slide(board, dir, moves, start, color);
     }
     return moves;
 }
 
-void Bishop::check_slide(const ChessBoard& board, int dr, int dc,
+/**
+ * @brief Bishop::check_slide checks if the piece can slide on board
+ * on the given direction dir,
+ * then makes a set of valid position of movement.
+ * @param board gameboard's object
+ * @param dir is the direction of movement.
+ * @param moves is a set of valid movement position.
+ * @param start is the start point (the selected piece).
+ * @param self_color is the color of the selected piece.
+ */
+void Bishop::check_slide(const ChessBoard& board, pair<int, int> dir,
                          set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     Coord current = start;
 
     while (true)
     {
-        current.row += dr;
-        current.col += dc;
+        // the new position which is one square forward on the given direction
+        current.row += dir.first;
+        current.col += dir.second;
 
         if (!board.coord_in_bounds(current)) {
             break;  // out of bounds
