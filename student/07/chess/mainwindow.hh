@@ -1,11 +1,32 @@
+/* Chess
+ *  - MainWindow
+ *
+ * Desc:
+ *   MainWindow handles all graphical user interface elements using Qt.
+ * It draws the chessboard as an 8x8 grid of buttons, assigns icons to each square,
+ * and handles user interactions such as selecting and moving pieces.
+ *
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *
+ * */
+
 #ifndef MAINWINDOW_HH
 #define MAINWINDOW_HH
+
+#include "chess.hh"
 
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QPushButton>
 #include <memory>
-#include "chess.hh"
+
 
 namespace Ui {
 class MainWindow;
@@ -116,17 +137,20 @@ private:
 
     // chessgame_ is the game object
     std::shared_ptr<Chess> chessgame_ = std::make_shared<Chess>();
+
     /**
      * @brief tile_buttons_ stores the coord and the ptr to button object,
      * which contributes to connect the coord and the button object,
      * helping the highlight operation.
      */
     std::map<Coord, QPushButton*> tile_buttons_;
+
     /**
      * @brief moves_ stores the available positions of the movement
      * according to the selected button (selected_coord_)
      */
     set<Coord> moves_;
+
     /**
      * @brief selected_coord_ represents the piece
      * that is holding by the user

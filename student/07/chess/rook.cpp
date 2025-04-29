@@ -1,3 +1,17 @@
+/* Chess
+ *  - Rook
+ *
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *
+ * */
+
 #include "rook.hh"
 
 Rook::Rook(ChessColor col): ChessPiece(col, ROOK, "rook")

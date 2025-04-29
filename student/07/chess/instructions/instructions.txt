@@ -1,4 +1,5 @@
-This is the instructions for COMP.CS.115 Project 2 - Chess, written by Ruowen Liu.
+This is the instructions for 
+COMP.CS.115 Project 2 - Chess, written by Ruowen Liu.
  * Name: Ruowen Liu
  * Student number: 152273523
  * UserID: fvruli
@@ -23,7 +24,8 @@ STEP 2: Build and run (ctrl + r).
 The game starts with White's turn. Click on your own piece to select it.
 The allowed moves for the selected piece will be highlighted.
 Click a highlighted square to move the piece.
-You can capture an enemy piece, which is highlighted as green, by moving onto its square.
+You can capture an enemy piece, which is highlighted as green, 
+by moving onto its square.
 The game is won by capturing the opponent's king.
 
 (* There is no check, checkmate, draw, castling, or promotion.)

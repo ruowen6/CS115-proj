@@ -1,3 +1,17 @@
+/* Chess
+ *  - MainWindow
+ *
+ * Program author
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+ *
+ * Notes about the program and it's implementation:
+ *  The highlight effect is implemented by setting the color of button.
+ * */
+
 #include "mainwindow.hh"
 #include "ui_mainwindow.h"
 
@@ -243,5 +257,8 @@ void MainWindow::game_cache_refresh()
 
 bool MainWindow::is_black_grid(Coord pos)
 {
+    // the grid style now is same to the figures in plussa;
+    // if we want to make the bottom right corner be white grid,
+    // then use: return (pos.row + pos.col) % 2 != 0;
     return (pos.row + pos.col) % 2 == 0;
 }
