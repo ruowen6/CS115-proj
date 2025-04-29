@@ -16,7 +16,7 @@ public:
     virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
 
 private:
-    bool is_step_valid(ChessBoard const& board, int dr, int dc,
+    bool is_step_valid(ChessBoard const& board, pair<int, int> dir,
                      set<Coord>& moves, Coord start, ChessColor self_color) const;
 };
 

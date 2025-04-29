@@ -36,19 +36,32 @@ set<Coord> King::get_allowed_moves(const ChessBoard& board) const
         {1, -1}, {-1, -1}, {1, 1}, {-1, 1}
       // upleft, downleft, upright, downright
     };
-
+    // for each direction, we check if the piece can move the step
     for (auto dir : directions){
-        is_step_valid(board, dir.first, dir.second, moves, start, color);
+        is_step_valid(board, dir, moves, start, color);
     }
     return moves;
 }
 
-bool King::is_step_valid(const ChessBoard& board, int dr, int dc,
+/**
+ * @brief King::is_step_valid checks if the piece can move exactly 1 square
+ * on the given direction dir,
+ * then add it to the set of valid position of movement.
+ * @param board gameboard's object
+ * @param dir is the direction of movement.
+ * @param moves is a set of valid movement position.
+ * @param start is the start point (the selected piece).
+ * @param self_color is the color of the selected piece.
+ * @return a boolean value showing if this step is valid.
+ * True = valid, False is invalid.
+ */
+bool King::is_step_valid(const ChessBoard& board, pair<int, int> dir,
                       set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     Coord current = start;
-    current.row += dr;
-    current.col += dc;
+    // the new position which is one square forward on the given direction
+    current.row += dir.first;
+    current.col += dir.second;
 
     if (!board.coord_in_bounds(current)) {
         return false;  // out of bounds
