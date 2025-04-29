@@ -37,38 +37,48 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
         {1, -1}, {-1, -1}, {1, 1}, {-1, 1}
       // upleft, downleft, upright, downright
     };
+    // for each direction, we check if the piece can continue to slide
     for (auto dir : directions)
     {
-        check_slide(board, dir.first, dir.second, moves, start, color);
+        check_slide(board, dir, moves, start, color);
     }
     return moves;
 }
 
-void Queen::check_slide(const ChessBoard& board, int dr, int dc,
+/**
+ * @brief Queen::check_slide checks if the piece can slide on board
+ * on the given direction dir,
+ * then add the valid ones to the set of valid position of movement.
+ * @param board gameboard's object
+ * @param dir is the direction of movement.
+ * @param moves is a set of valid movement position.
+ * @param start is the start point (the selected piece).
+ * @param self_color is the color of the selected piece.
+ */
+void Queen::check_slide(const ChessBoard& board, pair<int, int> dir,
                         set<Coord>& moves, Coord start, ChessColor self_color) const
 {
+    Coord current = start;
+
+    while (true)
     {
-        Coord current = start;
+        // the new position which is one square forward on the given direction
+        current.row += dir.first;
+        current.col += dir.second;
 
-        while (true)
-        {
-            current.row += dr;
-            current.col += dc;
+        if (!board.coord_in_bounds(current)) {
+            break;  // out of bounds
+        }
 
-            if (!board.coord_in_bounds(current)) {
-                break;  // out of bounds
-            }
+        auto piece = board.get_piece_at(current);
 
-            auto piece = board.get_piece_at(current);
-
-            if (piece == nullptr) {
-                moves.insert(current);  // empty piece
-            } else if (piece->get_color() != self_color) {
-                moves.insert(current);  // enemy piece, valid but not further
-                break;
-            } else {
-                break;  // own piece, invalid pos
-            }
+        if (piece == nullptr) {
+            moves.insert(current);  // empty piece
+        } else if (piece->get_color() != self_color) {
+            moves.insert(current);  // enemy piece, valid but not further
+            break;
+        } else {
+            break;  // own piece, invalid pos
         }
     }
 }
