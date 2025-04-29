@@ -46,7 +46,7 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard& board) const
 /**
  * @brief Bishop::check_slide checks if the piece can slide on board
  * on the given direction dir,
- * then makes a set of valid position of movement.
+ * then add the valid ones to the set of valid position of movement.
  * @param board gameboard's object
  * @param dir is the direction of movement.
  * @param moves is a set of valid movement position.
