@@ -28,7 +28,14 @@ void MainWindow::on_restart_button_clicked()
     ui->status_label->setStyleSheet("");
     ui->restart_button->setStyleSheet("");
 }
-
+/* Main logic:
+ * There are 3 main situations when the chess piece is clicked:
+ * 1. It's the first click (= user tries to hold a piece at first)
+ * 2. It's the second click (= user already holding a piece)
+ *      - 2.1 user succeed to capture the target piece
+ *      - 2.2 user clicks somewhere that cannot make a capture
+ *              (= cancel the operation)
+ */
 void MainWindow::piece_clicked(Coord clicked)
 {
     // do nothing when game ends
@@ -41,8 +48,8 @@ void MainWindow::piece_clicked(Coord clicked)
 
     // empty piece or wrong color AS A STARTER is invalid
     if(selected_coord_ == NULL_COORD
-            && (!curr_piece
-                || curr_piece->get_color() != chessgame_->get_current_turn())){
+            && (curr_piece == nullptr
+               || curr_piece->get_color() != chessgame_->get_current_turn())){
         return;
     }
     // if it's the first selected button (as a source piece)
@@ -130,17 +137,14 @@ void MainWindow::update_status_text()
     }
 }
 
-// helper functions
+// ======= helper functions start here =======
+
 void MainWindow::draw_grid(Coord pos)
 {
     // make the filename
     std::string icon_path;
     std::string object_name = object_name_generator(pos);
-    /*
-    const std::string PREFIX(":pieces/");
-    const std::string SUFFIX(".png");
-    icon_path = PREFIX + object_name + SUFFIX;
-    */
+
     icon_path = ":pieces/" + object_name + ".png";
 
     QPixmap icon(QString::fromStdString(icon_path));
@@ -148,12 +152,17 @@ void MainWindow::draw_grid(Coord pos)
     QPushButton* piece = new QPushButton;
     piece->setFixedSize(ICON_SIZE, ICON_SIZE);
     piece->setIcon(icon);
+    // make the icons slightly smaller than the button size
+    // to leave some spaces showing the button color (to be highlighted)
     piece->setIconSize(QSize(ICON_SIZE-6, ICON_SIZE-6));
     ui->chessboard_layout->addWidget(piece, pos.row, pos.col);
+    // record the buttons
     tile_buttons_.insert({pos, piece});
+
     connect(piece, &QPushButton::clicked, this, [this, pos](){
         piece_clicked(pos);
     });
+    // set the original(white/black) color of the button
     draw_original_grid_color(pos);
 }
 
@@ -178,6 +187,7 @@ void MainWindow::group_highlighter(set<Coord>& moves)
             single_highlighter(p, "lime");
             continue;
         }
+        // ... else highlight them as yellow (gold)
         single_highlighter(p, "gold");
     }
 }
@@ -211,7 +221,7 @@ std::string MainWindow::object_name_generator(Coord pos)
     if(is_black_grid(pos)){piece_pos_color = "bl";}
     else{piece_pos_color = "wt";}
 
-    if(current_piece == nullptr){// empty pos
+    if(current_piece == nullptr){ // empty pos, no piece currently here
         object_name = "empty-" + piece_pos_color;
     }
     else{
@@ -233,8 +243,5 @@ void MainWindow::game_cache_refresh()
 
 bool MainWindow::is_black_grid(Coord pos)
 {
-    if((pos.row + pos.col) % 2 == 0){
-        return true;
-    }
-    return false;
+    return (pos.row + pos.col) % 2 == 0;
 }
