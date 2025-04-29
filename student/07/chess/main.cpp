@@ -25,6 +25,12 @@
  *      the position and piece type.
  *   - The user can restart the game via the restart button.
  *   - Victory is detected based on capturing the opponent’s king.
+ *
+ *   NOTE:
+ *   For the files from the template,
+ *   only the .hh files of previously unimplemented subclasses are changed
+ *   for adding the private method declaration.
+ *   Otherwise, all other files given from template are not modified.
  */
 
 
