@@ -1,5 +1,9 @@
 /* Chess
- *  - King
+ *  - King (inherit from ChessPiece)
+ *
+ * Desc:
+ *   Implements the King piece logic in chess.
+ * The king moves exactly one square in all 8 directions.
  *
  * Program author
  * Name: Ruowen Liu
@@ -9,7 +13,9 @@
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *
+ *   - Uses is_step_valid to check the valid 1-square move.
+ *   - Stops when encountering another piece or board edge.
+ *   - Legal move set is returned via get_allowed_moves().
  * */
 
 #include "king.hh"
@@ -18,7 +24,7 @@ King::King(ChessColor col): ChessPiece(col, KING, "king")
 {
 }
 
-set<Coord> King::get_allowed_moves(const ChessBoard &board) const
+set<Coord> King::get_allowed_moves(const ChessBoard& board) const
 {
     set<Coord> moves;
     Coord start = get_position();
@@ -37,8 +43,8 @@ set<Coord> King::get_allowed_moves(const ChessBoard &board) const
     return moves;
 }
 
-bool King::is_step_valid(const ChessBoard &board, int dr, int dc,
-                      set<Coord> &moves, Coord start, ChessColor self_color) const
+bool King::is_step_valid(const ChessBoard& board, int dr, int dc,
+                      set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     Coord current = start;
     current.row += dr;

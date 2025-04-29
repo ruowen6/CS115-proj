@@ -1,5 +1,10 @@
 /* Chess
- *  - Queen
+ *  - Queen (inherit from ChessPiece)
+ *
+ * Desc:
+ *   Implements the Queen piece logic in chess.
+ * The queen combines the movement patterns of both rook and bishop,
+ * moves in all 8 directions until blocked.
  *
  * Program author
  * Name: Ruowen Liu
@@ -9,7 +14,9 @@
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *
+ *   - Uses check_slide() to move in all eight directions.
+ *   - Stops when encountering another piece or board edge.
+ *   - Legal move set is returned via get_allowed_moves().
  * */
 
 #include "queen.hh"
@@ -18,7 +25,7 @@ Queen::Queen(ChessColor col): ChessPiece(col, QUEEN, "queen")
 {
 }
 
-set<Coord> Queen::get_allowed_moves(const ChessBoard &board) const
+set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
 {
     set<Coord> moves;
     Coord start = get_position();
@@ -37,8 +44,8 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard &board) const
     return moves;
 }
 
-void Queen::check_slide(const ChessBoard &board, int dr, int dc,
-                        set<Coord> &moves, Coord start, ChessColor self_color) const
+void Queen::check_slide(const ChessBoard& board, int dr, int dc,
+                        set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     {
         Coord current = start;

@@ -1,5 +1,9 @@
 /* Chess
- *  - Bishop
+ *  - Bishop (inherit from ChessPiece)
+ *
+ * Desc:
+ *   Implements the Bishop piece logic in chess.
+ * The bishop moves diagonally across the board.
  *
  * Program author
  * Name: Ruowen Liu
@@ -9,7 +13,9 @@
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *
+ *   - Uses check_slide() to move.
+ *   - Stops when encountering another piece or board edge.
+ *   - Legal move set is returned via get_allowed_moves().
  * */
 
 #include "bishop.hh"
@@ -18,7 +24,7 @@ Bishop::Bishop(ChessColor col): ChessPiece(col, BISHOP, "bishop")
 {
 }
 
-set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
+set<Coord> Bishop::get_allowed_moves(const ChessBoard& board) const
 {
     set<Coord> moves;
     Coord start = get_position();
@@ -35,8 +41,8 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
     return moves;
 }
 
-void Bishop::check_slide(const ChessBoard &board, int dr, int dc,
-                         set<Coord> &moves, Coord start, ChessColor self_color) const
+void Bishop::check_slide(const ChessBoard& board, int dr, int dc,
+                         set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     Coord current = start;
 
