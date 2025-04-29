@@ -35,22 +35,34 @@ set<Coord> Rook::get_allowed_moves(const ChessBoard& board) const
         {1, 0}, {-1, 0}, {0, -1}, {0, 1}
         // up,   down,    left,   right
     };
+    // for each direction, we check if the piece can continue to slide
     for (auto dir : directions)
     {
-        check_slide(board, dir.first, dir.second, moves, start, color);
+        check_slide(board, dir, moves, start, color);
     }
     return moves;
 }
 
-void Rook::check_slide(ChessBoard const& board, int dr, int dc,
+/**
+ * @brief Rook::check_slide checks if the piece can slide on board
+ * on the given direction dir,
+ * then add the valid ones to the set of valid position of movement.
+ * @param board gameboard's object
+ * @param dir is the direction of movement.
+ * @param moves is a set of valid movement position.
+ * @param start is the start point (the selected piece).
+ * @param self_color is the color of the selected piece.
+ */
+void Rook::check_slide(ChessBoard const& board, pair<int, int> dir,
                        set<Coord>& moves, Coord start, ChessColor self_color) const
 {
     Coord current = start;
 
     while (true)
     {
-        current.row += dr;
-        current.col += dc;
+        // the new position which is one square forward on the given direction
+        current.row += dir.first;
+        current.col += dir.second;
 
         if (!board.coord_in_bounds(current)) {
             break;  // out of bounds
