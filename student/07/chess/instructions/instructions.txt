@@ -14,12 +14,8 @@ and the game immediately ends when one player's king is captured.
 
 ==== How to run this program
 Environment: Linux
-[Way 1]
-Double click to run the executable file "chess" in this folder.
-(This chess file is the same as what will be built from the codes.)
-[Way 2]
 STEP 1: Use QtCreator to open this project.
-STEP 2: Build and run (ctrl + r).
+STEP 2: Build, and run (ctrl + r).
 
 ==== Game rules and how to play
 The game starts with White's turn. Click on your own piece to select it.
