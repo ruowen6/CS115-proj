@@ -1,0 +1,120 @@
+Chess Game - Detailed Class and GUI Cooperation
+ * Name: Ruowen Liu
+ * Student number: 152273523
+ * UserID: fvruli
+ * E-Mail: ruowen.liu@tuni.fi
+ * Feedback language (fi/en): en
+
+==== 1. Class-Level Cooperation
+
+● Chess (Game Controller)
+   - Manages the game logic: board state, current turn, movement of a certain piece, and victory condition.
+   - Internally holds a ChessBoard object and accesses ChessPiece instances.
+
+● ChessBoard (Board Data)
+   - Represents the 8×8 chess grid using a 2-dimentional array of shared pointers to ChessPieces.
+   - Responsible for connecting the coord on the board and the piece
+   - Does not perform any game logic, only stores and return data.
+
+● ChessPiece and Its Subclasses (Piece Logic)
+   - Abstract base class for all pieces.
+   - Each subclass (Rook, Queen, King, Bishop, etc.) overrides:
+     * get_allowed_moves(board): returns a set of valid destinations based on piece type and board state.
+   - They do not move themselves or alter the board.
+   - Subclasses use helper functions (e.g., check_slide) to implement directional logic.
+
+● MainWindow (GUI Controller)
+   - Provides the graphical interface using Qt.
+   - Maintains a map: std::map<Coord, QPushButton*> to manage board tiles.
+   - Controls button states, highlights, and move interactions.
+   - Connects button clicks to internal logic.
+
+==== 2. Function-Level Cooperation in MainWindow
+
+The MainWindow class integrates the user interface with the game logic.  
+Key functions and their cooperation are:
+
+● on_restart_button_clicked()
+   - Called when the user clicks the restart button.
+   - Calls chessgame_->start_game() to reset the internal game logic.
+   - Clears selection and caches via game_cache_refresh().
+   - Updates the board visually by calling draw_gameboard().
+   - Refresh the status messages.
+
+● piece_clicked(Coord clicked)
+   - Central interaction handler for the chess game.
+   - If no piece is currently selected:
+     * Verifies the clicked square contains a piece of the current player.
+     * Stores its Coord as selected_coord_.
+     * Get its allowed moves and stores them in moves_.
+     * Highlights all valid target positions using group_highlighter().
+     * Highlights the selected piece in red using single_highlighter().
+   - If a piece is already selected:
+     * Attempts to move from selected_coord_ to clicked via chessgame_->make_move().
+     * If move is valid:
+         - Calls draw_gameboard() to update(re-draw) the board.
+         - Calls update_status_text() to reflect game state and turn.
+     * If move is invalid:
+	 - Cancel the operation, clears caches, and removes all highlights.
+
+● draw_gameboard()
+   - Clears all previous buttons and resets the layout.
+   - Loops over all 64 board positions and calls draw_grid(pos) to redraw each tile.
+   - Called at program startup, after a move is made, and when the game is restarted.
+
+● update_status_text()
+   - Queries the game state using chessgame_->get_game_state().
+   - Displays one of:
+       * "White's turn"
+       * "Black's turn"
+       * "White wins!"
+       * "Black wins!"
+   - Called after every valid move and after restart.
+
+======= helper functions start here =======
+
+● draw_grid(Coord pos)
+   - Creates a new QPushButton for the given board position.
+   - Determines the icon by calling object_name_generator(pos).
+   - Connects the button’s clicked signal to piece_clicked(pos) using a lambda.
+   - Adds the button to the UI and stores it in tile_buttons_ for future access.
+
+● draw_original_grid_color(Coord pos)
+   - Restores the background color of a square to its original black/white.
+   - Called during unhighlighting or when we need to draw the original color.
+
+
+*NOTE for the highlighter functions:
+  All visual highlight effects are implemented by modifying the QPushButton
+  background color using setStyleSheet().
+
+● group_highlighter(set<Coord>& moves)
+   - Highlights all allowed target positions.
+   - Called after a piece is selected and its allowed moves are calculated.
+
+● group_unhighlighter(set<Coord>& moves)
+   - Clears highlights from the previously shown allowed moves.
+   - Restores background to original color using draw_original_grid_color().
+
+● single_highlighter(Coord pos, string button_color)
+   - Highlights one specific square with a given color (e.g., red or green).
+   - Typically used to mark the selected piece or last move.
+
+● object_name_generator(Coord pos)
+   - Generates the icon file name based on:
+       * Whether the square is black or white.
+       * The color and type of the piece, if any.
+   - Returns a name string (e.g., "bl-rook-on-wt") for icon lookup.
+
+● game_cache_refresh()
+   - Clears selected_coord_ and moves_ to reset selection state.
+   - Should be called after restart or after a move is executed.
+
+● is_black_grid(Coord pos)
+   - Returns true if the square at (row + col) is even (black tile).
+   - Used in coloring logic for original and highlighted grids.
+
+====
+Thank you very much for your time and effort in evaluating this project!
+I really appreciate your feedback.
+
