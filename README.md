@@ -17,6 +17,6 @@ Programming 3: Interfaces, spring 2025 (period 4)
 Study material: https://plus.tuni.fi/compcs115/spring-2025/
 
 This Git repository contains three directories (folders):
-- examples: example codes given by course staff (Not applicable in this repository)
+- examples: example codes given by course staff (not included in this repository)
 - student: codes written by a student
 - templates: code templates given by course staff.
