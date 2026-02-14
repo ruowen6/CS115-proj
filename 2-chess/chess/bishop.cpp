@@ -1,39 +1,37 @@
 /* Chess
- *  - Queen (inherit from ChessPiece)
+ *  - Bishop (inherit from ChessPiece)
  *
  * Desc:
- *   Implements the Queen piece logic in chess.
- * The queen combines the movement patterns of both rook and bishop,
- * moves in all 8 directions until blocked.
+ *   Implements the Bishop piece logic in chess.
+ * The bishop moves diagonally across the board.
  *
  * Program author
  * Name: Ruowen Liu
- * Student number: 152273523
- * UserID: fvruli
+ * Student number: -
+ * UserID: -
  * E-Mail: ruowen.liu@tuni.fi
  * Feedback language (fi/en): en
  *
  * Notes about the program and it's implementation:
- *   - Uses check_slide() to move in all eight directions.
+ *   - Uses check_slide() to move.
  *   - Stops when encountering another piece or board edge.
  *   - Legal move set is returned via get_allowed_moves().
  * */
 
-#include "queen.hh"
+#include "bishop.hh"
 
-Queen::Queen(ChessColor col): ChessPiece(col, QUEEN, "queen")
+// constructor
+Bishop::Bishop(ChessColor col): ChessPiece(col, BISHOP, "bishop")
 {
 }
 
-set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
+set<Coord> Bishop::get_allowed_moves(const ChessBoard& board) const
 {
     set<Coord> moves;
     Coord start = get_position();
     ChessColor color = get_color();
 
     const set<pair<int, int>> directions = {
-        {1, 0}, {-1, 0}, {0, -1}, {0, 1},
-        // up,   down,    left,   right
         {1, -1}, {-1, -1}, {1, 1}, {-1, 1}
       // upleft, downleft, upright, downright
     };
@@ -46,7 +44,7 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
 }
 
 /**
- * @brief Queen::check_slide checks if the piece can slide on board
+ * @brief Bishop::check_slide checks if the piece can slide on board
  * on the given direction dir,
  * then add the valid ones to the set of valid position of movement.
  * @param board gameboard's object
@@ -55,9 +53,9 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard& board) const
  * @param start is the start point (the selected piece).
  * @param self_color is the color of the selected piece.
  */
-void Queen::check_slide(const ChessBoard& board, pair<int, int> dir,
-                        set<Coord>& moves, Coord start,
-                        ChessColor self_color) const
+void Bishop::check_slide(const ChessBoard& board, pair<int, int> dir,
+                         set<Coord>& moves, Coord start,
+                         ChessColor self_color) const
 {
     Coord current = start;
 

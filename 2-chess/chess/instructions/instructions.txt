@@ -1,8 +1,8 @@
 This is the instructions for 
 COMP.CS.115 Project 2 - Chess, written by Ruowen Liu.
  * Name: Ruowen Liu
- * Student number: 152273523
- * UserID: fvruli
+ * Student number: -
+ * UserID: -
  * E-Mail: ruowen.liu@tuni.fi
  * Feedback language (fi/en): en
 
