@@ -2,12 +2,13 @@ This repository contains my course projects for **COMP.CS.115: Programming 3: In
 
 ## Projects
 
-### 1) `1-path/` — Pathfinding / Route Queries
-A C++ project focused on graph-based path queries through a command-line interface. The program loads structured input data, builds an in-memory model, and supports interactive queries related to paths and connectivity.  
+### 1) `1-path/` — Path Puzzle (Grid Gameboard)
+A C++ project modelling a small tile/grid board and validating moves based on Path-style rules. The implementation emphasizes clean class design, header/source separation, and basic unit testing (Qt Test).  
 See details in: `1-path/path/README.md`
 
-### 2) `2-chess/` — Chess Engine / Chess CLI
-A C++ project implementing a chess-related interface-based design. The program models chess pieces and moves using object-oriented abstractions and provides a command-line interface to validate and execute moves.  
+
+### 2) `2-chess/` — Chess (Qt Widgets + OOP)
+A C++ / Qt Widgets project building a chess GUI on top of a provided template. The implementation focuses on object-oriented abstractions for pieces and movement rules, and clean separation between GUI and game logic.  
 See details in: `2-chess/chess/README.md`
 
 ## Course Information
